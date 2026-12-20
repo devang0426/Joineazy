@@ -1,0 +1,71 @@
+# Progress Tracker
+
+Update this file after every meaningful implementation change.
+
+**Deadline: Tuesday, 22 December 2026, 10:00 PM**
+
+## Current Phase
+
+- Building. Feature 01 is done.
+
+## Current Goal
+
+- Feature 02: backend and database
+
+## Features
+
+| #  | Feature                                                     | Target | Status      |
+| -- | ----------------------------------------------------------- | ------ | ----------- |
+| 01 | [Frontend setup](features/01-frontend-setup.md)             | 20 Dec | Done        |
+| 02 | [Backend and database](features/02-backend-and-database.md) | 20 Dec | Not started |
+| 03 | [Authentication](features/03-authentication.md)             | 20 Dec | Not started |
+| 04 | [Groups](features/04-groups.md)                             | 21 Dec | Not started |
+| 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Not started |
+| 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Not started |
+| 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Not started |
+| 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Not started |
+| 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | Not started |
+
+## Completed
+
+- 20 Dec: context files and feature specs written.
+- 20 Dec: feature 01. React app, design tokens and six UI components, checked in
+  Chrome at desktop and phone width.
+
+## In Progress
+
+- None.
+
+## Needed From Devang
+
+- [ ] Neon PostgreSQL connection string, for feature 02
+- [x] GitHub repository: https://github.com/devang0426/Joineazy
+- [ ] Vercel account, for feature 09
+- [ ] Demo video, submission PDF and Google Form, on 22 Dec
+
+## Open Questions
+
+- None.
+
+## Architecture Decisions
+
+- **One group per student, and each student confirms for themselves.** Agreed with
+  Devang on 20 Dec.
+- **Frontend and backend both on Vercel**, as two projects from one repository.
+- **Plain SQL with `pg`, no ORM.** Six tables do not need one, and the queries are
+  easy to explain.
+- **Submissions are per student.** The brief asks for both group-wise and
+  student-wise tracking. Storing one row per student gives us both.
+- **Progress is calculated, not stored.** It cannot go out of date when members
+  join or leave.
+- **Professors are seeded.** If sign-up offered the role, any student could become
+  an admin.
+- **Token in `localStorage`, not a cookie.** Frontend and backend are on different
+  `vercel.app` domains, where browsers may block cookies. The trade-off is exposure
+  to XSS, so we never render raw HTML.
+- **Neon for PostgreSQL.** Nothing to install locally, and the deployed API can use
+  the same service.
+
+## Session Notes
+
+- Windows 10, Node 22, no PostgreSQL installed locally.
