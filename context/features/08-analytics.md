@@ -25,6 +25,6 @@ One page that answers: how is everyone doing?
 
 ## Done when
 
-- [ ] Numbers match a manual count of the seeded data
-- [ ] They agree with the tracking page
-- [ ] The page works with no assignments at all
+- [x] Numbers match a manual count of the seeded data
+- [x] They agree with the tracking page
+- [x] The page works with no assignments at all

@@ -5,10 +5,8 @@ export default function ProgressBar({ label, value, total }) {
   return (
     <div>
       <div className="mb-1 flex justify-between gap-4 text-sm">
-        <span>{label}</span>
-        <span className="text-muted">
-          {value} of {total}
-        </span>
+        <span className="min-w-0 break-words">{label}</span>
+        <span className="whitespace-nowrap text-muted">{total === 0 ? "No data" : `${value} of ${total}`}</span>
       </div>
       <div
         role="progressbar"

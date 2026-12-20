@@ -7,7 +7,10 @@ const links = {
     { to: "/assignments", label: "Assignments" },
     { to: "/group", label: "My group" },
   ],
-  admin: [{ to: "/admin/assignments", label: "Assignments" }],
+  admin: [
+    { to: "/admin/assignments", label: "Assignments" },
+    { to: "/admin/analytics", label: "Analytics" },
+  ],
 };
 
 const linkClass = ({ isActive }) =>

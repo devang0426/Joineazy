@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
+import Analytics from "./pages/admin/Analytics.jsx";
 import AssignmentTracking from "./pages/admin/AssignmentTracking.jsx";
 import EditAssignment from "./pages/admin/EditAssignment.jsx";
 import ManageAssignments from "./pages/admin/ManageAssignments.jsx";
@@ -39,6 +40,7 @@ export default function App() {
           <Route path="/admin/assignments/new" element={<EditAssignment />} />
           <Route path="/admin/assignments/:id" element={<AssignmentTracking />} />
           <Route path="/admin/assignments/:id/edit" element={<EditAssignment />} />
+          <Route path="/admin/analytics" element={<Analytics />} />
         </Route>
       </Route>
 

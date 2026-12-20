@@ -12,11 +12,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Building. Features 01 to 07 are done.
+- Building. Features 01 to 08 are done.
 
 ## Current Goal
 
-- Feature 08: analytics
+- Feature 09: deploy and document
 
 ## Features
 
@@ -29,7 +29,7 @@ Update this file after every meaningful implementation change.
 | 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Done        |
 | 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Done        |
 | 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Done        |
-| 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Not started |
+| 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Done        |
 | 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | Not started |
 
 ## Completed
@@ -49,6 +49,8 @@ Update this file after every meaningful implementation change.
   group progress.
 - 20 Dec: feature 07. Professors see confirmations by group and by student, with a
   filter.
+- 20 Dec: the live site works. Student and professor login checked in Chrome.
+- 20 Dec: feature 08. Analytics page with totals and completion by assignment and group.
 
 ## In Progress
 
