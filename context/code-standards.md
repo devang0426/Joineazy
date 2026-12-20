@@ -75,7 +75,8 @@ backend/src/
 
 frontend/src/
   api/            one file per resource, plus client.js
-  components/ui/  Button, Input, Card, Badge, Modal, ProgressBar, ErrorMessage
+  components/ui/  Button, Input, Card, Badge, Modal, ProgressBar, ErrorMessage,
+                  ButtonGroup
   components/groups/       parts of the My group page
   components/assignments/  parts of the assignment pages
   components/     shared pieces such as Layout and ProtectedRoute

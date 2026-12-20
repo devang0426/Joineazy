@@ -3,6 +3,7 @@ import { useParams } from "react-router";
 import { getAssignment } from "../../api/assignments.js";
 import ConfirmSubmission from "../../components/assignments/ConfirmSubmission.jsx";
 import GroupProgress from "../../components/assignments/GroupProgress.jsx";
+import MemberList from "../../components/assignments/MemberList.jsx";
 import Badge from "../../components/ui/Badge.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Card from "../../components/ui/Card.jsx";
@@ -46,16 +47,9 @@ export default function AssignmentDetails() {
       </Card>
 
       {members.length > 0 && (
-        <Card>
+        <Card className="space-y-3">
           <GroupProgress members={members} />
-          <ul className="mt-4 divide-y divide-line">
-            {members.map((member) => (
-              <li key={member.id} className="flex items-center justify-between gap-4 py-2">
-                <span className="min-w-0 break-words">{member.name}</span>
-                <Badge status={getStatus(member.confirmedAt, dueDate)} />
-              </li>
-            ))}
-          </ul>
+          <MemberList members={members} dueDate={dueDate} />
         </Card>
       )}
     </div>

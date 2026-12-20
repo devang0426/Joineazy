@@ -37,7 +37,10 @@ export default function ManageAssignments() {
               <p>Due {formatDate(assignment.dueDate)}</p>
               <p className="break-words">Assigned to: {receivers(assignment)}</p>
             </div>
-            <div className="mt-auto flex gap-3 pt-2">
+            <div className="mt-auto flex flex-wrap gap-3 pt-2">
+              <Button as={Link} to={`/admin/assignments/${assignment.id}`} variant="secondary">
+                View submissions
+              </Button>
               <Button as={Link} to={`/admin/assignments/${assignment.id}/edit`} variant="secondary">
                 Edit
               </Button>

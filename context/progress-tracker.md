@@ -12,11 +12,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Building. Features 01 to 06 are done.
+- Building. Features 01 to 07 are done.
 
 ## Current Goal
 
-- Feature 07: submission tracking
+- Feature 08: analytics
 
 ## Features
 
@@ -28,7 +28,7 @@ Update this file after every meaningful implementation change.
 | 04 | [Groups](features/04-groups.md)                             | 21 Dec | Done        |
 | 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Done        |
 | 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Done        |
-| 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Not started |
+| 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Done        |
 | 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Not started |
 | 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | Not started |
 
@@ -47,6 +47,8 @@ Update this file after every meaningful implementation change.
   or chosen groups.
 - 20 Dec: feature 06. Students see their assignments, confirm in two steps and follow
   group progress.
+- 20 Dec: feature 07. Professors see confirmations by group and by student, with a
+  filter.
 
 ## In Progress
 
@@ -76,6 +78,9 @@ Update this file after every meaningful implementation change.
   student-wise tracking. Storing one row per student gives us both.
 - **Progress is calculated, not stored.** It cannot go out of date when members
   join or leave.
+- **One view decides who gets what.** `expected_submissions` has a row for every
+  student who should submit each assignment. Student pages and tracking both read it,
+  so they cannot disagree.
 - **Professors are seeded.** If sign-up offered the role, any student could become
   an admin.
 - **Token in `localStorage`, not a cookie.** Frontend and backend are on different

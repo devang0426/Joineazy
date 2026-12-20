@@ -23,7 +23,7 @@ A professor can see who has and has not confirmed an assignment.
 
 ## Done when
 
-- [ ] Counts match between the two views
-- [ ] A student's confirmation appears after a refresh
-- [ ] Late confirmations are marked
-- [ ] The table can be read on a phone
+- [x] Counts match between the two views
+- [x] A student's confirmation appears after a refresh
+- [x] Late confirmations are marked
+- [x] The table can be read on a phone

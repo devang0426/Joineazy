@@ -6,3 +6,4 @@ export const createAssignment = (assignment) => request("/assignments", { method
 export const updateAssignment = (id, assignment) =>
   request(`/assignments/${id}`, { method: "PUT", body: assignment });
 export const confirmSubmission = (id) => request(`/assignments/${id}/submission`, { method: "POST" });
+export const listSubmissions = (id) => request(`/assignments/${id}/submissions`);

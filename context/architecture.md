@@ -57,6 +57,9 @@ erDiagram
 
 - `group_members.user_id` as the primary key is what enforces one group per student.
 - The key on `submissions` makes a double confirmation impossible.
+- The view `expected_submissions` lists every student who should submit each
+  assignment, with their group and confirmation time. All access checks and counts
+  read from it.
 - Progress, "Completed" and "Late" are **calculated in queries, never stored**.
 
 ## API

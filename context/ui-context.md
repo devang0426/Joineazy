@@ -63,7 +63,7 @@ A badge always shows its word. Colour is never the only signal.
 ## Component Library
 
 None. We write a few small components in `components/ui/`:
-Button, Input, Card, Badge, Modal, ProgressBar, ErrorMessage.
+Button, Input, Card, Badge, Modal, ProgressBar, ErrorMessage, ButtonGroup.
 
 ## Layout Patterns
 
