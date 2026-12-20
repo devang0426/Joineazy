@@ -12,11 +12,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Building. Features 01 to 05 are done.
+- Building. Features 01 to 06 are done.
 
 ## Current Goal
 
-- Feature 06: student submissions
+- Feature 07: submission tracking
 
 ## Features
 
@@ -27,7 +27,7 @@ Update this file after every meaningful implementation change.
 | 03 | [Authentication](features/03-authentication.md)             | 20 Dec | Done        |
 | 04 | [Groups](features/04-groups.md)                             | 21 Dec | Done        |
 | 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Done        |
-| 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Not started |
+| 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Done        |
 | 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Not started |
 | 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Not started |
 | 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | Not started |
@@ -45,6 +45,8 @@ Update this file after every meaningful implementation change.
   members and leave.
 - 20 Dec: feature 05. Professors list, create and edit assignments, for all students
   or chosen groups.
+- 20 Dec: feature 06. Students see their assignments, confirm in two steps and follow
+  group progress.
 
 ## In Progress
 

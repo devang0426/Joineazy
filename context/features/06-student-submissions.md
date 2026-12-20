@@ -8,7 +8,7 @@ A student sees their assignments, confirms submission and follows group progress
 
 - `GET /assignments` and `GET /assignments/:id`, student version: only assignments
   for everyone or for the student's group, each with the student's own confirmation
-  and the group's confirmed and total counts
+  and the group's members with their confirmation times
 - `POST /assignments/:id/submission`
 
 ## Frontend
@@ -28,8 +28,8 @@ A student sees their assignments, confirms submission and follows group progress
 
 ## Done when
 
-- [ ] A student never sees another group's assignment, even by typing its URL
-- [ ] Cancelling the modal saves nothing
-- [ ] Confirming updates the badge and progress bar without a page refresh
-- [ ] The group shows "Completed" once every member has confirmed
-- [ ] Confirming after the due date shows "Late"
+- [x] A student never sees another group's assignment, even by typing its URL
+- [x] Cancelling the modal saves nothing
+- [x] Confirming updates the badge and progress bar without a page refresh
+- [x] The group shows "Completed" once every member has confirmed
+- [x] Confirming after the due date shows "Late"

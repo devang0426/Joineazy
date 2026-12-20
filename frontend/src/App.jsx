@@ -6,6 +6,7 @@ import EditAssignment from "./pages/admin/EditAssignment.jsx";
 import ManageAssignments from "./pages/admin/ManageAssignments.jsx";
 import Login from "./pages/auth/Login.jsx";
 import Register from "./pages/auth/Register.jsx";
+import AssignmentDetails from "./pages/student/AssignmentDetails.jsx";
 import Assignments from "./pages/student/Assignments.jsx";
 import MyGroup from "./pages/student/MyGroup.jsx";
 
@@ -26,6 +27,7 @@ export default function App() {
       <Route element={<ProtectedRoute role="student" />}>
         <Route element={<Layout />}>
           <Route path="/assignments" element={<Assignments />} />
+          <Route path="/assignments/:id" element={<AssignmentDetails />} />
           <Route path="/group" element={<MyGroup />} />
         </Route>
       </Route>
