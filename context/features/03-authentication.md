@@ -26,9 +26,9 @@ Students can register, everyone can log in, and each role sees only its own area
 
 ## Done when
 
-- [ ] A new student can register and stays logged in after a refresh
-- [ ] The seeded professor can log in
-- [ ] A duplicate email or student ID shows a clear error
-- [ ] A student opening an `/admin` page is redirected
-- [ ] A missing or invalid token gets a `401`
-- [ ] An expired session returns the user to login
+- [x] A new student can register and stays logged in after a refresh
+- [x] The seeded professor can log in
+- [x] A duplicate email or student ID shows a clear error
+- [x] A student opening an `/admin` page is redirected
+- [x] A missing or invalid token gets a `401`
+- [x] An expired session returns the user to login

@@ -6,11 +6,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Building. Features 01 and 02 are done.
+- Building. Features 01 to 03 are done.
 
 ## Current Goal
 
-- Feature 03: authentication
+- Feature 04: groups
 
 ## Features
 
@@ -18,7 +18,7 @@ Update this file after every meaningful implementation change.
 | -- | ----------------------------------------------------------- | ------ | ----------- |
 | 01 | [Frontend setup](features/01-frontend-setup.md)             | 20 Dec | Done        |
 | 02 | [Backend and database](features/02-backend-and-database.md) | 20 Dec | Done        |
-| 03 | [Authentication](features/03-authentication.md)             | 20 Dec | Not started |
+| 03 | [Authentication](features/03-authentication.md)             | 20 Dec | Done        |
 | 04 | [Groups](features/04-groups.md)                             | 21 Dec | Not started |
 | 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Not started |
 | 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Not started |
@@ -33,6 +33,8 @@ Update this file after every meaningful implementation change.
   Chrome at desktop and phone width.
 - 20 Dec: feature 02. Express API with a health check, six tables and demo accounts
   on Neon.
+- 20 Dec: feature 03. Register, login, token check, role check, navbar and protected
+  pages.
 
 ## In Progress
 

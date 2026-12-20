@@ -1,10 +1,39 @@
-import { Route, Routes } from "react-router";
-import ComponentPreview from "./pages/ComponentPreview.jsx";
+import { Navigate, Route, Routes } from "react-router";
+import Layout from "./components/Layout.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import { useAuth } from "./context/AuthContext.jsx";
+import ManageAssignments from "./pages/admin/ManageAssignments.jsx";
+import Login from "./pages/auth/Login.jsx";
+import Register from "./pages/auth/Register.jsx";
+import Assignments from "./pages/student/Assignments.jsx";
+
+const homePages = { student: "/assignments", admin: "/admin/assignments" };
 
 export default function App() {
+  const { user, loading } = useAuth();
+
+  if (loading) return <p className="p-8 text-center text-muted">Loading...</p>;
+
+  const home = <Navigate to={user ? homePages[user.role] : "/login"} replace />;
+
   return (
     <Routes>
-      <Route path="/" element={<ComponentPreview />} />
+      <Route path="/login" element={user ? home : <Login />} />
+      <Route path="/register" element={user ? home : <Register />} />
+
+      <Route element={<ProtectedRoute role="student" />}>
+        <Route element={<Layout />}>
+          <Route path="/assignments" element={<Assignments />} />
+        </Route>
+      </Route>
+
+      <Route element={<ProtectedRoute role="admin" />}>
+        <Route element={<Layout />}>
+          <Route path="/admin/assignments" element={<ManageAssignments />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={home} />
     </Routes>
   );
 }
