@@ -37,6 +37,11 @@ Built for the Joineazy Full Stack Intern assignment (Task 1).
 
 ## Features
 
+### Everyone
+
+- Animated landing page
+- One-click login with a demo student or demo professor account
+
 ### Student
 
 - Register and log in

@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import AuthLayout from "../../components/AuthLayout.jsx";
+import DemoLogin from "../../components/DemoLogin.jsx";
 import Button from "../../components/ui/Button.jsx";
 import ErrorMessage from "../../components/ui/ErrorMessage.jsx";
 import Input from "../../components/ui/Input.jsx";
@@ -31,6 +32,9 @@ export default function Login() {
           Create an account
         </Link>
       </p>
+      <div className="mt-8 border-t-2 border-line pt-6">
+        <DemoLogin />
+      </div>
     </AuthLayout>
   );
 }

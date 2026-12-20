@@ -10,7 +10,9 @@ group and by student.
 
 ### Demo accounts
 
-All of them use the password `password123`.
+The landing page and the login page have buttons that log you in as a demo student or
+admin (professor) with one click. To log in by hand, all accounts use the password
+`password123`.
 
 | Role      | Email                     | Good for trying                                 |
 | --------- | ------------------------- | ----------------------------------------------- |

@@ -5,6 +5,7 @@ import { SplitText } from "gsap/SplitText";
 import { useRef, useState } from "react";
 import { Link } from "react-router";
 import BlockStage from "../components/blocks/BlockStage.jsx";
+import DemoLogin from "../components/DemoLogin.jsx";
 import Logo from "../components/Logo.jsx";
 import Button from "../components/ui/Button.jsx";
 import { prefersLessMotion } from "../utils/motion.js";
@@ -76,23 +77,22 @@ export default function Landing() {
 
       <main>
         <div className="mx-auto max-w-7xl px-5 md:grid md:grid-cols-[1.1fr_1fr] md:gap-10 md:px-10">
-          <div className="sticky top-0 z-10 grid h-[42svh] place-items-center self-start bg-accent py-4 md:col-start-2 md:h-svh">
+          <div className="sticky top-0 z-10 grid h-[34svh] grid-rows-1 place-items-center self-start bg-accent py-4 md:col-start-2 md:h-svh">
             <BlockStage formation={formation} className="h-full w-full md:h-[75%]" />
           </div>
 
           <div className="md:col-start-1 md:row-start-1">
-            <section data-formation="group" className="flex min-h-[48svh] flex-col justify-center gap-6 md:min-h-svh">
+            <section data-formation="group" className="flex min-h-[48svh] flex-col justify-center gap-5 pt-4 md:min-h-svh md:gap-6 md:pt-0">
               <h1 className="text-[clamp(3.25rem,7.2vw,6.75rem)] leading-[0.92] font-extrabold tracking-[-0.03em]">
                 Group work, all in one piece
               </h1>
               <p className="max-w-md text-xl leading-snug md:text-2xl">
                 Form a group, hand in on OneDrive, and confirm it here. Everyone can see who has submitted.
               </p>
-              <div className="flex flex-wrap gap-3">
-                <Button as={Link} to="/register" variant="bright" className="px-6 py-3 text-lg">
-                  Create a student account
-                </Button>
-              </div>
+              <Button as={Link} to="/register" variant="bright" className="self-start px-6 py-3 text-lg">
+                Create a student account
+              </Button>
+              <DemoLogin />
             </section>
 
             {steps.map((step) => (

@@ -56,6 +56,9 @@ Update this file after every meaningful implementation change.
 - 20 Dec: feature 09, code part. README, demo data, and the full flow checked on the
   live site in Chrome at phone and desktop size.
 
+- 20 Dec: feature 10. New look and animated landing page, approved by Devang.
+- 20 Dec: one-click demo login for student and professor, on the landing and login pages.
+
 ## In Progress
 
 - Feature 09: demo video, PDF and Google Form (Devang)
