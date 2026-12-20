@@ -5,6 +5,7 @@ import {
   createAssignment,
   getAssignment,
   listAssignments,
+  listSubmissions,
   updateAssignment,
 } from "../controllers/assignments.controller.js";
 import { requireAuth, requireRole } from "../middleware/auth.js";
@@ -35,3 +36,4 @@ assignmentRoutes.get("/:id", getAssignment);
 assignmentRoutes.post("/", requireRole("admin"), validate(assignmentSchema), createAssignment);
 assignmentRoutes.put("/:id", requireRole("admin"), validate(assignmentSchema), updateAssignment);
 assignmentRoutes.post("/:id/submission", requireRole("student"), confirmSubmission);
+assignmentRoutes.get("/:id/submissions", requireRole("admin"), listSubmissions);

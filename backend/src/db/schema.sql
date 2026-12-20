@@ -48,3 +48,17 @@ CREATE TABLE IF NOT EXISTS submissions (
   confirmed_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
   PRIMARY KEY (assignment_id, user_id)
 );
+
+-- One row for every student who should submit each assignment. confirmed_at is
+-- empty until they confirm. This is the only place that decides who gets what.
+CREATE OR REPLACE VIEW expected_submissions AS
+SELECT a.id AS assignment_id, u.id AS user_id, gm.group_id, s.confirmed_at
+FROM assignments a
+JOIN users u ON u.role = 'student'
+LEFT JOIN group_members gm ON gm.user_id = u.id
+LEFT JOIN submissions s ON s.assignment_id = a.id AND s.user_id = u.id
+WHERE a.assigned_to = 'all'
+   OR EXISTS (
+     SELECT 1 FROM assignment_groups ag
+     WHERE ag.assignment_id = a.id AND ag.group_id = gm.group_id
+   );

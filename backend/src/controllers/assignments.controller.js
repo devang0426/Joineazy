@@ -40,3 +40,10 @@ export async function confirmSubmission(req, res) {
   await submissions.confirmSubmission(assignment.id, req.user.id);
   res.json(await submissions.findAssignmentForStudent(assignment.id, req.user.id));
 }
+
+export async function listSubmissions(req, res) {
+  const assignment = await assignments.findAssignment(req.params.id);
+  if (!assignment) return notFound(res);
+
+  res.json(await submissions.listSubmissions(assignment.id));
+}
