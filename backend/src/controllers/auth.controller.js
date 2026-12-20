@@ -1,8 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { UNIQUE_VIOLATION } from "../db/pool.js";
 import { createStudent, findUserById, findUserForLogin } from "../queries/users.queries.js";
-
-const UNIQUE_VIOLATION = "23505";
 
 const createToken = (user) =>
   jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: "7d" });

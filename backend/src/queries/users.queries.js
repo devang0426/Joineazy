@@ -25,3 +25,12 @@ export async function findUserForLogin(email) {
   );
   return rows[0];
 }
+
+export async function findStudentByEmailOrId(emailOrId) {
+  const { rows } = await pool.query(
+    `SELECT ${publicColumns} FROM users
+     WHERE role = 'student' AND (email = LOWER($1) OR student_id = UPPER($1))`,
+    [emailOrId]
+  );
+  return rows[0];
+}

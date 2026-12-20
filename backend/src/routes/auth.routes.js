@@ -9,7 +9,12 @@ const email = z.string("Enter your email").trim().toLowerCase().pipe(z.email("En
 const registerSchema = z.object({
   name: z.string("Enter your name").trim().min(1, "Enter your name"),
   email,
-  studentId: z.string("Enter your student ID").trim().toUpperCase().min(1, "Enter your student ID"),
+  studentId: z
+    .string("Enter your student ID")
+    .trim()
+    .toUpperCase()
+    .min(1, "Enter your student ID")
+    .regex(/^[A-Z0-9/-]+$/, "Student ID can only contain letters, numbers, - and /"),
   password: z
     .string("Enter a password")
     .min(8, "Password must be at least 8 characters")
