@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import {
+  confirmSubmission,
   createAssignment,
   getAssignment,
   listAssignments,
@@ -29,7 +30,8 @@ export const assignmentRoutes = Router();
 
 assignmentRoutes.use(requireAuth);
 
-assignmentRoutes.get("/", requireRole("admin"), listAssignments);
-assignmentRoutes.get("/:id", requireRole("admin"), getAssignment);
+assignmentRoutes.get("/", listAssignments);
+assignmentRoutes.get("/:id", getAssignment);
 assignmentRoutes.post("/", requireRole("admin"), validate(assignmentSchema), createAssignment);
 assignmentRoutes.put("/:id", requireRole("admin"), validate(assignmentSchema), updateAssignment);
+assignmentRoutes.post("/:id/submission", requireRole("student"), confirmSubmission);
