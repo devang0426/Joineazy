@@ -2,6 +2,7 @@ import cors from "cors";
 import express from "express";
 import { pool } from "./db/pool.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
+import { assignmentRoutes } from "./routes/assignments.routes.js";
 import { authRoutes } from "./routes/auth.routes.js";
 import { groupRoutes } from "./routes/groups.routes.js";
 
@@ -17,6 +18,7 @@ app.get("/api/health", async (req, res) => {
 
 app.use("/api/auth", authRoutes);
 app.use("/api/groups", groupRoutes);
+app.use("/api/assignments", assignmentRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
