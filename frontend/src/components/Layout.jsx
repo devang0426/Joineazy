@@ -3,7 +3,10 @@ import { useAuth } from "../context/AuthContext.jsx";
 import Button from "./ui/Button.jsx";
 
 const links = {
-  student: [{ to: "/assignments", label: "Assignments" }],
+  student: [
+    { to: "/assignments", label: "Assignments" },
+    { to: "/group", label: "My group" },
+  ],
   admin: [{ to: "/admin/assignments", label: "Assignments" }],
 };
 

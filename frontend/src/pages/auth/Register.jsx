@@ -1,27 +1,18 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import Button from "../../components/ui/Button.jsx";
 import Card from "../../components/ui/Card.jsx";
+import ErrorMessage from "../../components/ui/ErrorMessage.jsx";
 import Input from "../../components/ui/Input.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { useAction } from "../../hooks/useAction.js";
 
 export default function Register() {
   const { register } = useAuth();
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const { run, running, error } = useAction(register);
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
-    const details = Object.fromEntries(new FormData(event.target));
-
-    setError("");
-    setSubmitting(true);
-    try {
-      await register(details);
-    } catch (err) {
-      setError(err.message);
-      setSubmitting(false);
-    }
+    run(Object.fromEntries(new FormData(event.target)));
   }
 
   return (
@@ -40,13 +31,9 @@ export default function Register() {
             minLength={8}
             required
           />
-          {error && (
-            <p role="alert" className="text-sm text-error">
-              {error}
-            </p>
-          )}
-          <Button type="submit" disabled={submitting} className="w-full">
-            {submitting ? "Creating account..." : "Create account"}
+          <ErrorMessage message={error} />
+          <Button type="submit" disabled={running} className="w-full">
+            {running ? "Creating account..." : "Create account"}
           </Button>
         </form>
       </Card>

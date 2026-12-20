@@ -1,0 +1,33 @@
+import { createGroup } from "../../api/groups.js";
+import { useAction } from "../../hooks/useAction.js";
+import Button from "../ui/Button.jsx";
+import Card from "../ui/Card.jsx";
+import ErrorMessage from "../ui/ErrorMessage.jsx";
+import Input from "../ui/Input.jsx";
+
+export default function CreateGroup({ onCreated }) {
+  const { run, running, error } = useAction(async (name) => onCreated(await createGroup(name)));
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    run(new FormData(event.target).get("name"));
+  }
+
+  return (
+    <>
+      <h1 className="mb-2 text-2xl font-semibold">My group</h1>
+      <p className="mb-6 text-muted">
+        You are not in a group yet. Create one, or ask a classmate to add you to theirs.
+      </p>
+      <Card className="max-w-md">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Input label="Group name" name="name" maxLength={60} required />
+          <ErrorMessage message={error} />
+          <Button type="submit" disabled={running}>
+            Create group
+          </Button>
+        </form>
+      </Card>
+    </>
+  );
+}

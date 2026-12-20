@@ -6,11 +6,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Building. Features 01 to 03 are done.
+- Building. Features 01 to 04 are done.
 
 ## Current Goal
 
-- Feature 04: groups
+- Feature 05: manage assignments
 
 ## Features
 
@@ -19,7 +19,7 @@ Update this file after every meaningful implementation change.
 | 01 | [Frontend setup](features/01-frontend-setup.md)             | 20 Dec | Done        |
 | 02 | [Backend and database](features/02-backend-and-database.md) | 20 Dec | Done        |
 | 03 | [Authentication](features/03-authentication.md)             | 20 Dec | Done        |
-| 04 | [Groups](features/04-groups.md)                             | 21 Dec | Not started |
+| 04 | [Groups](features/04-groups.md)                             | 21 Dec | Done        |
 | 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Not started |
 | 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Not started |
 | 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Not started |
@@ -35,6 +35,8 @@ Update this file after every meaningful implementation change.
   on Neon.
 - 20 Dec: feature 03. Register, login, token check, role check, navbar and protected
   pages.
+- 20 Dec: feature 04. Create a group, add members by email or student ID, remove
+  members and leave.
 
 ## In Progress
 

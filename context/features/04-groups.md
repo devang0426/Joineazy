@@ -28,7 +28,7 @@ A student can create a group and manage its members.
 
 ## Done when
 
-- [ ] Adding works by email and by student ID
-- [ ] Clear errors for: no such student, already in a group
-- [ ] A non-creator trying to add someone gets a `403`
-- [ ] A removed student can join another group
+- [x] Adding works by email and by student ID
+- [x] Clear errors for: no such student, already in a group
+- [x] A non-creator trying to add someone gets a `403`
+- [x] A removed student can join another group

@@ -1,27 +1,18 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import Button from "../../components/ui/Button.jsx";
 import Card from "../../components/ui/Card.jsx";
+import ErrorMessage from "../../components/ui/ErrorMessage.jsx";
 import Input from "../../components/ui/Input.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
+import { useAction } from "../../hooks/useAction.js";
 
 export default function Login() {
   const { login } = useAuth();
-  const [error, setError] = useState("");
-  const [submitting, setSubmitting] = useState(false);
+  const { run, running, error } = useAction(login);
 
-  async function handleSubmit(event) {
+  function handleSubmit(event) {
     event.preventDefault();
-    const credentials = Object.fromEntries(new FormData(event.target));
-
-    setError("");
-    setSubmitting(true);
-    try {
-      await login(credentials);
-    } catch (err) {
-      setError(err.message);
-      setSubmitting(false);
-    }
+    run(Object.fromEntries(new FormData(event.target)));
   }
 
   return (
@@ -31,13 +22,9 @@ export default function Login() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <Input label="Email" name="email" type="email" autoComplete="email" required />
           <Input label="Password" name="password" type="password" autoComplete="current-password" required />
-          {error && (
-            <p role="alert" className="text-sm text-error">
-              {error}
-            </p>
-          )}
-          <Button type="submit" disabled={submitting} className="w-full">
-            {submitting ? "Logging in..." : "Log in"}
+          <ErrorMessage message={error} />
+          <Button type="submit" disabled={running} className="w-full">
+            {running ? "Logging in..." : "Log in"}
           </Button>
         </form>
       </Card>
