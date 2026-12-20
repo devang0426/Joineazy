@@ -28,8 +28,8 @@ Everything the submission needs, finished before 22 December, 10:00 PM.
 
 ## Done when
 
-- [ ] The full core user flow works on the live link, on a phone and a laptop
-- [ ] A fresh clone runs by following only the README
-- [ ] No secrets in the repository or its history
+- [x] The full core user flow works on the live link, on a phone and a laptop
+- [x] A fresh clone runs by following only the README
+- [x] No secrets in the repository or its history
 - [ ] All three links open in a private browser window
 - [ ] The form is submitted

@@ -12,11 +12,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Building. Features 01 to 08 are done.
+- Everything is built, deployed and documented. Only the submission steps remain.
 
 ## Current Goal
 
-- Feature 09: deploy and document
+- Submit before the deadline
 
 ## Features
 
@@ -30,7 +30,7 @@ Update this file after every meaningful implementation change.
 | 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Done        |
 | 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Done        |
 | 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Done        |
-| 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | Not started |
+| 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | In progress |
 
 ## Completed
 
@@ -51,10 +51,12 @@ Update this file after every meaningful implementation change.
   filter.
 - 20 Dec: the live site works. Student and professor login checked in Chrome.
 - 20 Dec: feature 08. Analytics page with totals and completion by assignment and group.
+- 20 Dec: feature 09, code part. README, demo data, and the full flow checked on the
+  live site in Chrome at phone and desktop size.
 
 ## In Progress
 
-- None.
+- Feature 09: demo video, PDF and Google Form (Devang)
 
 ## Needed From Devang
 
