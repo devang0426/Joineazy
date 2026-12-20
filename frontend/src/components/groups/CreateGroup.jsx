@@ -15,7 +15,7 @@ export default function CreateGroup({ onCreated }) {
 
   return (
     <>
-      <h1 className="mb-2 text-2xl font-semibold">My group</h1>
+      <h1 className="mb-2 text-4xl leading-tight font-extrabold tracking-tight">My group</h1>
       <p className="mb-6 text-muted">
         You are not in a group yet. Create one, or ask a classmate to add you to theirs.
       </p>

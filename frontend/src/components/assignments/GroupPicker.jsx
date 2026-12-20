@@ -23,7 +23,7 @@ export default function GroupPicker({ groups, assignedTo, onAssignedToChange, se
       </div>
 
       {assignedTo === "groups" && (
-        <div className="mt-3 max-h-56 space-y-2 overflow-y-auto rounded-md border border-line p-3">
+        <div className="mt-3 max-h-56 space-y-2 overflow-y-auto rounded-sm border-2 border-line p-3">
           {groups.length === 0 && <p className="text-sm text-muted">No groups yet. Students create their own.</p>}
           {groups.map((group) => (
             <label key={group.id} className="flex items-center gap-2">

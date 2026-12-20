@@ -17,7 +17,7 @@ export default function Assignments() {
 
   return (
     <>
-      <h1 className="mb-6 text-2xl font-semibold">Assignments</h1>
+      <h1 className="mb-6 text-4xl leading-tight font-extrabold tracking-tight">Assignments</h1>
 
       {assignments.length === 0 && (
         <p className="text-muted">No assignments yet. They will appear here once a professor posts one.</p>
@@ -28,7 +28,7 @@ export default function Assignments() {
           <Card key={id} className="flex flex-col gap-4">
             <div>
               <div className="flex items-start justify-between gap-3">
-                <h2 className="min-w-0 text-lg font-semibold break-words">{title}</h2>
+                <h2 className="min-w-0 text-xl font-bold break-words">{title}</h2>
                 <Badge status={getStatus(confirmedAt, dueDate)} />
               </div>
               <p className="text-sm text-muted">Due {formatDate(dueDate)}</p>

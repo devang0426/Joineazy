@@ -4,7 +4,7 @@ import Badge from "../ui/Badge.jsx";
 
 export default function StudentsView({ students, dueDate }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-line bg-surface">
+    <div className="overflow-x-auto bg-surface">
       <table className="w-full text-left">
         <thead className="border-b border-line text-sm text-muted">
           <tr>

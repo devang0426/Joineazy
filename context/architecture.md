@@ -6,6 +6,7 @@
 | ---------- | ------------------------------- | --------------------------------------- |
 | Frontend   | React (Vite) + React Router     | Pages, navigation, forms                |
 | Styling    | Tailwind CSS v4                 | Design tokens and layout                |
+| Animation  | GSAP                            | Landing page and in-app motion          |
 | API        | Node.js + Express 5             | REST endpoints and business rules       |
 | Validation | Zod                             | Checks request bodies                   |
 | Auth       | jsonwebtoken + bcryptjs         | Signed tokens and password hashing      |

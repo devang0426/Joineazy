@@ -7,14 +7,14 @@ export default function Input({ as: Element = "input", label, error, ...props })
 
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block text-sm font-medium">
+      <label htmlFor={id} className="mb-1 block font-semibold">
         {label}
       </label>
       <Element
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}
-        className={`w-full rounded-md border bg-surface px-3 py-2 ${error ? "border-error" : "border-line"}`}
+        className={`w-full rounded-sm border-2 bg-surface px-3 py-2.5 ${error ? "border-error" : "border-line"}`}
         {...props}
       />
       {error && (

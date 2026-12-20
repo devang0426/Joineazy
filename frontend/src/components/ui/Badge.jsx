@@ -1,5 +1,5 @@
 const statusColors = {
-  Pending: "bg-accent-soft text-accent-dark",
+  Pending: "bg-info-soft text-info",
   Overdue: "bg-error-soft text-error",
   Submitted: "bg-success-soft text-success",
   Late: "bg-warning-soft text-warning",
@@ -8,7 +8,7 @@ const statusColors = {
 
 export default function Badge({ status }) {
   return (
-    <span className={`inline-block rounded-full px-2.5 py-0.5 text-sm font-medium ${statusColors[status]}`}>
+    <span className={`inline-block rounded-sm px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap ${statusColors[status]}`}>
       {status}
     </span>
   );

@@ -77,6 +77,7 @@ frontend/src/
   api/            one file per resource, plus client.js
   components/ui/  Button, Input, Card, Badge, Modal, ProgressBar, ErrorMessage,
                   ButtonGroup
+  components/blocks/       the animated blocks and their formations
   components/groups/       parts of the My group page
   components/assignments/  parts of the assignment pages
   components/analytics/    parts of the Analytics page

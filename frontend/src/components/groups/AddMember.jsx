@@ -18,7 +18,7 @@ export default function AddMember({ onAdded }) {
 
   return (
     <Card>
-      <h2 className="text-lg font-semibold">Add a member</h2>
+      <h2 className="text-xl font-bold">Add a member</h2>
       <p className="mb-4 text-sm text-muted">They need a student account and must not be in another group.</p>
       <form onSubmit={handleSubmit} className="max-w-md space-y-4">
         <Input label="Email or student ID" name="emailOrId" autoComplete="off" required />

@@ -16,7 +16,7 @@ export default function Analytics() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Analytics</h1>
+      <h1 className="text-4xl leading-tight font-extrabold tracking-tight">Analytics</h1>
 
       <dl className="grid grid-cols-2 gap-4 md:grid-cols-4">
         <StatCard label="Overall completion" value={completion} />

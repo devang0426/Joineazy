@@ -12,11 +12,11 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Everything is built, deployed and documented. Only the submission steps remain.
+- The app is built, deployed and documented. Now improving the look and adding motion.
 
 ## Current Goal
 
-- Submit before the deadline
+- Feature 11: motion inside the app
 
 ## Features
 
@@ -31,6 +31,8 @@ Update this file after every meaningful implementation change.
 | 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Done        |
 | 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Done        |
 | 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | In progress |
+| 10 | [New look](features/10-new-look.md)                         | 21 Dec | Done        |
+| 11 | [Motion inside the app](features/11-in-app-motion.md)       | 21 Dec | Not started |
 
 ## Completed
 

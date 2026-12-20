@@ -4,7 +4,7 @@ export default function ProgressBar({ label, value, total }) {
 
   return (
     <div>
-      <div className="mb-1 flex justify-between gap-4 text-sm">
+      <div className="mb-1 flex justify-between gap-4 font-medium">
         <span className="min-w-0 break-words">{label}</span>
         <span className="whitespace-nowrap text-muted">{total === 0 ? "No data" : `${value} of ${total}`}</span>
       </div>
@@ -14,9 +14,9 @@ export default function ProgressBar({ label, value, total }) {
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        className="h-2 overflow-hidden rounded-full bg-line"
+        className="h-3 overflow-hidden bg-page"
       >
-        <div className={`h-full rounded-full ${color}`} style={{ width: `${percent}%` }} />
+        <div className={`h-full ${color}`} style={{ width: `${percent}%` }} />
       </div>
     </div>
   );

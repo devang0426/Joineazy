@@ -18,7 +18,7 @@ export default function GroupDetails({ group, onChange }) {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold break-words">{group.name}</h1>
+        <h1 className="text-4xl leading-tight font-extrabold tracking-tight break-words">{group.name}</h1>
         {!isCreator && (
           <Button variant="danger" onClick={handleLeave} disabled={running}>
             Leave group
@@ -27,7 +27,7 @@ export default function GroupDetails({ group, onChange }) {
       </div>
 
       <Card>
-        <h2 className="mb-2 text-lg font-semibold">Members ({group.members.length})</h2>
+        <h2 className="mb-2 text-xl font-bold">Members ({group.members.length})</h2>
         <ul className="divide-y divide-line">
           {group.members.map((member) => (
             <li key={member.id} className="flex items-center justify-between gap-4 py-3">

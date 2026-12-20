@@ -5,7 +5,7 @@ import ProgressBar from "../ui/ProgressBar.jsx";
 export default function CompletionChart({ title, description, rows, emptyMessage }) {
   return (
     <Card>
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h2 className="text-xl font-bold">{title}</h2>
       <p className="mb-4 text-sm text-muted">{description}</p>
       {rows.length === 0 && <p className="text-muted">{emptyMessage}</p>}
       <div className="space-y-4">

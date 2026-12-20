@@ -15,9 +15,9 @@ export default function Modal({ open, title, onClose, children }) {
       ref={dialogRef}
       onClose={onClose}
       aria-labelledby={titleId}
-      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-xl bg-surface p-6 text-ink backdrop:bg-ink/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-md cut-corner bg-surface p-6 pb-8 text-ink backdrop:bg-accent-dark/80"
     >
-      <h2 id={titleId} className="mb-2 text-lg font-semibold">
+      <h2 id={titleId} className="mb-2 text-2xl leading-tight font-bold">
         {title}
       </h2>
       {children}

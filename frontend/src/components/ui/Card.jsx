@@ -1,6 +1,6 @@
 export default function Card({ className = "", children }) {
   return (
-    <div className={`rounded-lg border border-line bg-surface p-5 ${className}`}>
+    <div className={`cut-corner bg-surface p-5 md:p-6 ${className}`}>
       {children}
     </div>
   );

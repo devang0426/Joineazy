@@ -6,6 +6,7 @@ import Analytics from "./pages/admin/Analytics.jsx";
 import AssignmentTracking from "./pages/admin/AssignmentTracking.jsx";
 import EditAssignment from "./pages/admin/EditAssignment.jsx";
 import ManageAssignments from "./pages/admin/ManageAssignments.jsx";
+import Landing from "./pages/Landing.jsx";
 import Login from "./pages/auth/Login.jsx";
 import Register from "./pages/auth/Register.jsx";
 import AssignmentDetails from "./pages/student/AssignmentDetails.jsx";
@@ -19,10 +20,11 @@ export default function App() {
 
   if (loading) return <p className="p-8 text-center text-muted">Loading...</p>;
 
-  const home = <Navigate to={user ? homePages[user.role] : "/login"} replace />;
+  const home = <Navigate to={user ? homePages[user.role] : "/"} replace />;
 
   return (
     <Routes>
+      <Route path="/" element={user ? home : <Landing />} />
       <Route path="/login" element={user ? home : <Login />} />
       <Route path="/register" element={user ? home : <Register />} />
 

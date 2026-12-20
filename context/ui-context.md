@@ -2,37 +2,42 @@
 
 ## Theme
 
-Light only. A calm, tidy workspace: pale grey page, white cards, thin borders and
-one blue accent. Colour carries meaning, so blue is for actions, and green, amber
-and red are for status only. No gradients and no decorative shadows.
+Building blocks on a chalkboard. Nine simple shapes, each one a student, join into
+pictures of what the app does. Chalkboard green and bright block colours carry the
+landing page, login and header. Inside the app everything else stays calm: white
+cards on a pale green page, with large bold titles.
+
+Light only. No gradients and no shadows.
 
 ## Colors
 
 Defined once in `frontend/src/index.css` inside Tailwind's `@theme` block.
 Tailwind turns `--color-accent` into `bg-accent`, `text-accent`, `border-accent`.
 
-| Role            | CSS Variable           | Value     | Example class     |
-| --------------- | ---------------------- | --------- | ----------------- |
-| Page background | `--color-page`         | `#F5F7FA` | `bg-page`         |
-| Surface         | `--color-surface`      | `#FFFFFF` | `bg-surface`      |
-| Primary text    | `--color-ink`          | `#17202E` | `text-ink`        |
-| Muted text      | `--color-muted`        | `#5B6676` | `text-muted`      |
-| Border          | `--color-line`         | `#DDE2E9` | `border-line`     |
-| Primary accent  | `--color-accent`       | `#2F4FD0` | `bg-accent`       |
-| Accent, hover   | `--color-accent-dark`  | `#243EA8` | `bg-accent-dark`  |
-| Accent, tint    | `--color-accent-soft`  | `#E9EDFC` | `bg-accent-soft`  |
-| Success         | `--color-success`      | `#1B7F4B` | `text-success`    |
-| Success, tint   | `--color-success-soft` | `#E3F4EA` | `bg-success-soft` |
-| Warning         | `--color-warning`      | `#955200` | `text-warning`    |
-| Warning, tint   | `--color-warning-soft` | `#FCF0DC` | `bg-warning-soft` |
-| Error           | `--color-error`        | `#C0362C` | `text-error`      |
-| Error, tint     | `--color-error-soft`   | `#FBE9E7` | `bg-error-soft`   |
+| Role                    | CSS Variable                 | Value                 |
+| ----------------------- | ---------------------------- | --------------------- |
+| Page background         | `--color-page`               | `#E9F0EB`             |
+| Surface                 | `--color-surface`            | `#FFFFFF`             |
+| Primary text            | `--color-ink`                | `#10241E`             |
+| Muted text              | `--color-muted`              | `#4D635B`             |
+| Lines and input borders | `--color-line`               | `#C9D6CE`             |
+| Chalkboard, main action | `--color-accent`             | `#14493C`             |
+| Chalkboard, hover       | `--color-accent-dark`        | `#0E352B`             |
+| Text on the chalkboard  | `--color-chalk`              | `#F5F8F4`             |
+| Block, and selected     | `--color-marigold`           | `#FFC233`             |
+| Block                   | `--color-tomato`             | `#FF5A3C`             |
+| Block                   | `--color-sky`                | `#8CC8FF`             |
+| Block                   | `--color-pink`               | `#FFA6C9`             |
+| Info, and tint          | `--color-info`, `-soft`      | `#1D5A91`, `#DFF0FF`  |
+| Success, and tint       | `--color-success`, `-soft`   | `#1B7F4B`, `#D9F2E3`  |
+| Warning, and tint       | `--color-warning`, `-soft`   | `#8A4B00`, `#FFECC2`  |
+| Error, and tint         | `--color-error`, `-soft`     | `#B92E1B`, `#FFE3DC`  |
 
 ## Status Badges
 
 | Status    | Meaning                                  | Colour  |
 | --------- | ---------------------------------------- | ------- |
-| Pending   | Not confirmed, still before the due date | Accent  |
+| Pending   | Not confirmed, still before the due date | Info    |
 | Overdue   | Not confirmed, due date has passed       | Error   |
 | Submitted | Confirmed on time                        | Success |
 | Late      | Confirmed after the due date             | Warning |
@@ -42,48 +47,57 @@ A badge always shows its word. Colour is never the only signal.
 
 ## Typography
 
-| Role    | Font                                     | Variable      |
-| ------- | ---------------------------------------- | ------------- |
-| UI text | Figtree (`@fontsource-variable/figtree`) | `--font-sans` |
+One family: Gabarito (`@fontsource-variable/gabarito`), originally drawn for an online
+learning platform.
 
-- Page title: `text-2xl font-semibold`
-- Card title: `text-lg font-semibold`
+- Landing headline: up to `6.75rem`, `font-extrabold`, tight spacing
+- Page title: `text-4xl font-extrabold`
+- Card title: `text-xl font-bold`
 - Body: `text-base`. Secondary text: `text-sm text-muted`
 - Sentence case everywhere.
 
-## Border Radius
+## Shapes
 
-| Context               | Class          |
-| --------------------- | -------------- |
-| Buttons, inputs       | `rounded-md`   |
-| Cards, panels         | `rounded-lg`   |
-| Modals                | `rounded-xl`   |
-| Badges, progress bars | `rounded-full` |
+- Cards and dialogs use `cut-corner`: square, with one corner cut off like the
+  triangle block.
+- Buttons, inputs and badges use `rounded-sm`. Progress bars are square.
 
-## Component Library
+## Components
 
-None. We write a few small components in `components/ui/`:
+No UI library. Basic components live in `components/ui/`:
 Button, Input, Card, Badge, Modal, ProgressBar, ErrorMessage, ButtonGroup.
+
+`components/blocks/BlockStage` draws the nine blocks. Give it a formation name from
+`formations.js` and it moves them there.
+
+## Motion
+
+Built with GSAP.
+
+- The blocks are the one big animation. Do not add fade-ins to ordinary sections.
+- Inside the app, motion answers something the person did.
+- Never make someone wait for an animation.
+- Check `prefersLessMotion` from `utils/motion.js` and skip the movement when it is true.
 
 ## Layout Patterns
 
-- **Navbar:** white top bar with a bottom border: app name, links for the role,
-  user name, log out. On phones the links move to a second row.
+- **Landing:** text on the left, blocks fixed on the right, rearranging per step. On
+  phones the blocks stay at the top and the text scrolls below.
+- **Login and register:** blocks on one side, form on the other.
+- **Header:** chalkboard green, with the current page marked in marigold. On phones the
+  links move to a second row and the user's name is hidden.
 - **Page:** centred column, `max-w-5xl`, with a title and at most one main action.
 - **Assignment list:** cards, one column on phones and two from `md:`.
-- **Tracking:** one card per group with a progress bar, then its members.
 - **Forms:** one column, label above the input, error text below it.
-- **Modals:** centred over a dimmed page. Used only for the submission confirmation.
-- **Login and register:** a single centred card.
+- **Modals:** only for the submission confirmation.
 
 ## Interaction
 
 - Buttons say what they do: "Create group", "Save changes", not "Submit".
 - A button is disabled while its request is running.
-- Empty states say what to do next: "No group yet. Create one to get started."
+- Empty states say what to do next.
 - Every control is reachable by keyboard with a visible focus ring.
 
 ## Icons
 
-Lucide React, `h-4 w-4` inline and `h-5 w-5` in buttons. Use one only where it
-helps someone scan, and always beside text.
+Lucide React, only where an icon helps someone scan, and always beside text.

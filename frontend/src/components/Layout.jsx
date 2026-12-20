@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router";
 import { useAuth } from "../context/AuthContext.jsx";
+import Logo from "./Logo.jsx";
 import Button from "./ui/Button.jsx";
 
 const links = {
@@ -14,16 +15,16 @@ const links = {
 };
 
 const linkClass = ({ isActive }) =>
-  `rounded-md px-3 py-2 font-medium ${isActive ? "bg-accent-soft text-accent-dark" : "text-muted hover:text-ink"}`;
+  `rounded-sm px-3 py-2 font-semibold ${isActive ? "bg-marigold text-ink" : "text-chalk hover:bg-accent-dark"}`;
 
 export default function Layout() {
   const { user, logout } = useAuth();
 
   return (
     <>
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-          <span className="text-lg font-semibold">Joineazy</span>
+      <header className="bg-accent text-chalk">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-4 gap-y-2 md:gap-x-6 px-4 py-3">
+          <Logo />
 
           <nav className="order-last flex w-full gap-1 md:order-none md:w-auto">
             {links[user.role].map(({ to, label }) => (
@@ -34,15 +35,15 @@ export default function Layout() {
           </nav>
 
           <div className="ml-auto flex items-center gap-3">
-            <span className="max-w-32 truncate text-sm text-muted md:max-w-none">{user.name}</span>
-            <Button variant="secondary" onClick={logout}>
+            <span className="hidden sm:inline">{user.name}</span>
+            <Button onClick={logout} className="border-2 border-chalk">
               Log out
             </Button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-5xl px-4 py-8">
+      <main className="mx-auto max-w-5xl px-4 py-10">
         <Outlet />
       </main>
     </>

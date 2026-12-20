@@ -18,7 +18,7 @@ export default function ManageAssignments() {
   return (
     <>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-semibold">Assignments</h1>
+        <h1 className="text-4xl leading-tight font-extrabold tracking-tight">Assignments</h1>
         <Button as={Link} to="/admin/assignments/new">
           New assignment
         </Button>
@@ -31,7 +31,7 @@ export default function ManageAssignments() {
       <div className="grid gap-4 md:grid-cols-2">
         {assignments.map((assignment) => (
           <Card key={assignment.id} className="flex flex-col gap-3">
-            <h2 className="text-lg font-semibold break-words">{assignment.title}</h2>
+            <h2 className="text-xl font-bold break-words">{assignment.title}</h2>
             <p className="line-clamp-3 whitespace-pre-line break-words">{assignment.description}</p>
             <div className="text-sm text-muted">
               <p>Due {formatDate(assignment.dueDate)}</p>

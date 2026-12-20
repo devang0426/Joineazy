@@ -23,7 +23,7 @@ export default function EditAssignment() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-6 text-2xl font-semibold">{id ? "Edit assignment" : "New assignment"}</h1>
+      <h1 className="mb-6 text-4xl leading-tight font-extrabold tracking-tight">{id ? "Edit assignment" : "New assignment"}</h1>
       <AssignmentForm assignment={assignment} groups={groups} onSave={save} />
     </div>
   );

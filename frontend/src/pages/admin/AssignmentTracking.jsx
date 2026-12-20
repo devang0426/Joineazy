@@ -34,7 +34,7 @@ export default function AssignmentTracking() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-semibold break-words">{assignment.title}</h1>
+          <h1 className="text-4xl leading-tight font-extrabold tracking-tight break-words">{assignment.title}</h1>
           <p className="text-muted">Due {formatDate(assignment.dueDate)}</p>
         </div>
         <Button as={Link} to={`/admin/assignments/${id}/edit`} variant="secondary">

@@ -25,7 +25,7 @@ export default function AssignmentDetails() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <div className="flex items-start justify-between gap-4">
-          <h1 className="min-w-0 text-2xl font-semibold break-words">{title}</h1>
+          <h1 className="min-w-0 text-4xl leading-tight font-extrabold tracking-tight break-words">{title}</h1>
           <Badge status={getStatus(confirmedAt, dueDate)} />
         </div>
         <p className="text-muted">Due {formatDate(dueDate)}</p>

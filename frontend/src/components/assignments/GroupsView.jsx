@@ -15,7 +15,7 @@ export default function GroupsView({ students, matchesFilter, dueDate }) {
 
         return (
           <Card key={groupId} className="space-y-3">
-            <h2 className="text-lg font-semibold break-words">{groupName ?? "No group"}</h2>
+            <h2 className="text-xl font-bold break-words">{groupName ?? "No group"}</h2>
             {groupId && <GroupProgress members={members} />}
             <MemberList members={visibleMembers} dueDate={dueDate} />
           </Card>
