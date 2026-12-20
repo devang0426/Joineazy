@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from "react-router";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
+import EditAssignment from "./pages/admin/EditAssignment.jsx";
 import ManageAssignments from "./pages/admin/ManageAssignments.jsx";
 import Login from "./pages/auth/Login.jsx";
 import Register from "./pages/auth/Register.jsx";
@@ -32,6 +33,8 @@ export default function App() {
       <Route element={<ProtectedRoute role="admin" />}>
         <Route element={<Layout />}>
           <Route path="/admin/assignments" element={<ManageAssignments />} />
+          <Route path="/admin/assignments/new" element={<EditAssignment />} />
+          <Route path="/admin/assignments/:id/edit" element={<EditAssignment />} />
         </Route>
       </Route>
 

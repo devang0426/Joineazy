@@ -1,6 +1,7 @@
 import { useId } from "react";
 
-export default function Input({ label, error, ...props }) {
+// Pass as="textarea" for longer text.
+export default function Input({ as: Element = "input", label, error, ...props }) {
   const id = useId();
   const errorId = `${id}-error`;
 
@@ -9,7 +10,7 @@ export default function Input({ label, error, ...props }) {
       <label htmlFor={id} className="mb-1 block text-sm font-medium">
         {label}
       </label>
-      <input
+      <Element
         id={id}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? errorId : undefined}

@@ -4,13 +4,19 @@ Update this file after every meaningful implementation change.
 
 **Deadline: Tuesday, 22 December 2026, 10:00 PM**
 
+## Links
+
+- Live app: https://joineazy-psi.vercel.app
+- Live API: https://backend-one-sand-32.vercel.app
+- Repository: https://github.com/devang0426/Joineazy
+
 ## Current Phase
 
-- Building. Features 01 to 04 are done.
+- Building. Features 01 to 05 are done.
 
 ## Current Goal
 
-- Feature 05: manage assignments
+- Feature 06: student submissions
 
 ## Features
 
@@ -20,7 +26,7 @@ Update this file after every meaningful implementation change.
 | 02 | [Backend and database](features/02-backend-and-database.md) | 20 Dec | Done        |
 | 03 | [Authentication](features/03-authentication.md)             | 20 Dec | Done        |
 | 04 | [Groups](features/04-groups.md)                             | 21 Dec | Done        |
-| 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Not started |
+| 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Done        |
 | 06 | [Student submissions](features/06-student-submissions.md)   | 21 Dec | Not started |
 | 07 | [Submission tracking](features/07-submission-tracking.md)   | 21 Dec | Not started |
 | 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Not started |
@@ -37,6 +43,8 @@ Update this file after every meaningful implementation change.
   pages.
 - 20 Dec: feature 04. Create a group, add members by email or student ID, remove
   members and leave.
+- 20 Dec: feature 05. Professors list, create and edit assignments, for all students
+  or chosen groups.
 
 ## In Progress
 
@@ -46,7 +54,9 @@ Update this file after every meaningful implementation change.
 
 - [x] Neon PostgreSQL connection string
 - [x] GitHub repository: https://github.com/devang0426/Joineazy
-- [ ] Vercel account, for feature 09
+- [x] Vercel projects for the frontend and backend
+- [ ] Vercel environment variables, then redeploy. Backend: `DATABASE_URL`,
+  `JWT_SECRET`, `CLIENT_URL`. Frontend: `VITE_API_URL`
 - [ ] Demo video, submission PDF and Google Form, on 22 Dec
 
 ## Open Questions

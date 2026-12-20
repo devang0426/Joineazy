@@ -26,7 +26,7 @@ A professor can create, view and edit assignments and choose who receives them.
 
 ## Done when
 
-- [ ] Create and edit work for both choices
-- [ ] The edit form opens with the saved values, including the local due time
-- [ ] Invalid input shows an error and saves nothing
-- [ ] A student calling create or edit gets a `403`
+- [x] Create and edit work for both choices
+- [x] The edit form opens with the saved values, including the local due time
+- [x] Invalid input shows an error and saves nothing
+- [x] A student calling create or edit gets a `403`

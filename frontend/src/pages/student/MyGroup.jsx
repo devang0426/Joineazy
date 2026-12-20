@@ -1,20 +1,11 @@
-import { useEffect, useState } from "react";
 import { getMyGroup } from "../../api/groups.js";
 import CreateGroup from "../../components/groups/CreateGroup.jsx";
 import GroupDetails from "../../components/groups/GroupDetails.jsx";
 import ErrorMessage from "../../components/ui/ErrorMessage.jsx";
+import { useLoad } from "../../hooks/useLoad.js";
 
 export default function MyGroup() {
-  const [group, setGroup] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    getMyGroup()
-      .then(setGroup)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
+  const { data: group, setData: setGroup, loading, error } = useLoad(getMyGroup);
 
   if (loading) return <p className="text-muted">Loading...</p>;
   if (error) return <ErrorMessage message={error} />;
