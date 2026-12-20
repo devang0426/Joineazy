@@ -8,7 +8,8 @@ import { groupRoutes } from "./routes/groups.routes.js";
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// Browsers send the origin without a trailing slash, so remove one if it was configured.
+app.use(cors({ origin: process.env.CLIENT_URL?.replace(/\/$/, "") }));
 app.use(express.json());
 
 app.get("/api/health", async (req, res) => {

@@ -59,8 +59,8 @@ Update this file after every meaningful implementation change.
 - [x] Neon PostgreSQL connection string
 - [x] GitHub repository: https://github.com/devang0426/Joineazy
 - [x] Vercel projects for the frontend and backend
-- [ ] Vercel environment variables, then redeploy. Backend: `DATABASE_URL`,
-  `JWT_SECRET`, `CLIENT_URL`. Frontend: `VITE_API_URL`
+- [x] Vercel environment variables. Backend: `DATABASE_URL`, `JWT_SECRET`,
+  `CLIENT_URL`. Frontend: `VITE_API_URL`, the backend address without `/api`
 - [ ] Demo video, submission PDF and Google Form, on 22 Dec
 
 ## Open Questions
