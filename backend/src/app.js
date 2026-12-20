@@ -1,0 +1,19 @@
+import cors from "cors";
+import express from "express";
+import { pool } from "./db/pool.js";
+import { errorHandler, notFound } from "./middleware/errorHandler.js";
+
+const app = express();
+
+app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(express.json());
+
+app.get("/api/health", async (req, res) => {
+  await pool.query("SELECT 1");
+  res.json({ status: "ok" });
+});
+
+app.use(notFound);
+app.use(errorHandler);
+
+export default app;

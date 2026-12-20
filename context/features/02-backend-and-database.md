@@ -22,7 +22,7 @@ Login, or any endpoint besides health.
 
 ## Done when
 
-- [ ] `/api/health` returns `{ "status": "ok" }` using the real database
-- [ ] Setup and seed work on an empty database
-- [ ] The database refuses a second group for the same student
-- [ ] An unknown URL returns a JSON `404`
+- [x] `/api/health` returns `{ "status": "ok" }` using the real database
+- [x] Setup and seed work on an empty database
+- [x] The database refuses a second group for the same student
+- [x] An unknown URL returns a JSON `404`

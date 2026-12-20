@@ -6,18 +6,18 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- Building. Feature 01 is done.
+- Building. Features 01 and 02 are done.
 
 ## Current Goal
 
-- Feature 02: backend and database
+- Feature 03: authentication
 
 ## Features
 
 | #  | Feature                                                     | Target | Status      |
 | -- | ----------------------------------------------------------- | ------ | ----------- |
 | 01 | [Frontend setup](features/01-frontend-setup.md)             | 20 Dec | Done        |
-| 02 | [Backend and database](features/02-backend-and-database.md) | 20 Dec | Not started |
+| 02 | [Backend and database](features/02-backend-and-database.md) | 20 Dec | Done        |
 | 03 | [Authentication](features/03-authentication.md)             | 20 Dec | Not started |
 | 04 | [Groups](features/04-groups.md)                             | 21 Dec | Not started |
 | 05 | [Manage assignments](features/05-manage-assignments.md)     | 21 Dec | Not started |
@@ -31,6 +31,8 @@ Update this file after every meaningful implementation change.
 - 20 Dec: context files and feature specs written.
 - 20 Dec: feature 01. React app, design tokens and six UI components, checked in
   Chrome at desktop and phone width.
+- 20 Dec: feature 02. Express API with a health check, six tables and demo accounts
+  on Neon.
 
 ## In Progress
 
@@ -38,7 +40,7 @@ Update this file after every meaningful implementation change.
 
 ## Needed From Devang
 
-- [ ] Neon PostgreSQL connection string, for feature 02
+- [x] Neon PostgreSQL connection string
 - [x] GitHub repository: https://github.com/devang0426/Joineazy
 - [ ] Vercel account, for feature 09
 - [ ] Demo video, submission PDF and Google Form, on 22 Dec
@@ -69,3 +71,5 @@ Update this file after every meaningful implementation change.
 ## Session Notes
 
 - Windows 10, Node 22, no PostgreSQL installed locally.
+- Start the app: `npm run dev` in `backend/` (port 5000) and in `frontend/` (port 5173).
+- Demo logins are in `backend/src/db/seed.js`.
