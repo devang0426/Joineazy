@@ -104,12 +104,20 @@ flowchart LR
 
 What happens when a student confirms a submission:
 
-1. The page calls `confirmSubmission(id)` in `frontend/src/api/`, which adds the token.
-2. Express matches `POST /api/assignments/:id/submission`.
-3. Middleware checks the token, then that the user is a student.
-4. The controller checks that this assignment was given to this student.
-5. The query saves the confirmation, and the updated assignment is returned.
-6. React updates the badge and the progress bar without reloading the page.
+1. The first button only opens a dialog. The second one calls `confirmSubmission(id)`
+   ([ConfirmSubmission.jsx](frontend/src/components/assignments/ConfirmSubmission.jsx)
+   and [api/assignments.js](frontend/src/api/assignments.js)), which adds the token.
+2. Express matches `POST /api/assignments/:id/submission`
+   ([assignments.routes.js](backend/src/routes/assignments.routes.js)).
+3. `requireAuth` checks the token, then `requireRole("student")` checks the role.
+4. The controller asks the `expected_submissions` view whether this assignment was given
+   to this student, and answers 404 if not
+   ([assignments.controller.js](backend/src/controllers/assignments.controller.js)).
+5. The query inserts one row with `ON CONFLICT DO NOTHING`, so confirming twice keeps
+   the first time ([submissions.queries.js](backend/src/queries/submissions.queries.js)).
+   The updated assignment, with every group member, is sent back.
+6. React swaps in the new data without reloading. The badge changes and the student's
+   block joins the group's progress.
 
 ```
 backend/src/
@@ -262,6 +270,47 @@ The full definition is in [backend/src/db/schema.sql](backend/src/db/schema.sql)
   browsers may block cookies. The trade-off is exposure to XSS, so the app never
   renders raw HTML.
 
+## Interface decisions
+
+- **One visual idea: blocks joining together.** Each student is a block, and a group's
+  blocks close up into one piece when everyone has confirmed. The same idea runs through
+  the landing page, the logo and group progress.
+- **Motion answers what the person did.** The landing page is the one big animation.
+  Inside the app, things move only after an action: confirming, filtering, adding a
+  member. Nothing makes the user wait, and analytics numbers always end on the exact
+  value.
+- **Reduced motion is respected.** If the device asks for less motion, every animation
+  shows its final state at once.
+- **One-click demo logins** let a reviewer try both roles without signing up.
+
+## Known limitations and trade-offs
+
+- **Confirmations cannot be undone.** The brief treats a confirmation as a final
+  acknowledgement, so the dialog says this before saving.
+- **Files stay in OneDrive.** The app stores the link and the confirmation, not the
+  work itself, as the brief asks.
+- **Tokens last seven days and cannot be revoked early.** That keeps the backend
+  stateless. A real product would add short-lived tokens with refresh.
+- **The demo accounts are shared.** Anyone using the live demo sees what others
+  changed. `npm run db:seed` adds the demo coursework again when there are no groups or
+  assignments.
+
+## How it was tested
+
+Each feature was checked against the "Done when" list in its spec in
+[context/features/](context/features/):
+
+- API checks for each endpoint, including wrong roles, other groups' assignments,
+  missing items and confirming twice
+- Scripted browser runs in Chrome at desktop and phone width, looking for console
+  errors and horizontal overflow
+- The animations with reduced motion turned on
+- The full flow on the live site: register, form a group, create an assignment,
+  confirm, track and see the analytics
+
+These scripts were run by hand while building and are not in the repository yet.
+Turning them into automated tests is the first next step below.
+
 ## Deployment decisions
 
 - **Two Vercel projects from one repository**, with root directories `frontend` and
@@ -276,6 +325,7 @@ The full definition is in [backend/src/db/schema.sql](backend/src/db/schema.sql)
 
 ## Possible next steps
 
+- Automated tests: API tests with a test database, and a few browser tests for the main
+  flows, run on every push
 - Invitations that a student can accept or decline
 - Password reset and email reminders before the due date
-- Automated tests for the API
