@@ -14,11 +14,13 @@ export default function GroupsView({ students, matchesFilter, dueDate }) {
         if (visibleMembers.length === 0) return null;
 
         return (
-          <Card key={groupId} className="space-y-3">
-            <h2 className="text-xl font-bold break-words">{groupName ?? "No group"}</h2>
-            {groupId && <GroupProgress members={members} />}
-            <MemberList members={visibleMembers} dueDate={dueDate} />
-          </Card>
+          <div key={groupId ?? "none"} data-flip-id={`group-${groupId}`}>
+            <Card className="space-y-3">
+              <h2 className="text-xl font-bold break-words">{groupName ?? "No group"}</h2>
+              {groupId && <GroupProgress members={members} />}
+              <MemberList members={visibleMembers} dueDate={dueDate} />
+            </Card>
+          </div>
         );
       })}
     </div>

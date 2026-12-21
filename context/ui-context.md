@@ -78,6 +78,11 @@ Built with GSAP.
 - Inside the app, motion answers something the person did.
 - Never make someone wait for an animation.
 - Check `prefersLessMotion` from `utils/motion.js` and skip the movement when it is true.
+- To animate only what was just added, use `useAnimateAdded` from `hooks/` and give
+  each item a `data-key`.
+- Group progress is one block per member. Blocks fill when a member confirms and close
+  up into one piece when the whole group is done.
+- `ProgressBar` grows to its value with GSAP; its width is not an inline style.
 
 ## Layout Patterns
 

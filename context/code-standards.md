@@ -83,7 +83,8 @@ frontend/src/
   components/analytics/    parts of the Analytics page
   components/     shared pieces such as Layout and ProtectedRoute
   context/        AuthContext.jsx
-  hooks/          useAction.js for forms and buttons, useLoad.js for page data
+  hooks/          useAction.js for forms and buttons, useLoad.js for page data,
+                  useAnimateAdded.js to animate items that just appeared
   utils/          dates.js, status.js
   pages/          auth/, student/, admin/
   index.css       Tailwind import and design tokens

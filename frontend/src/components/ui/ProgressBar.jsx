@@ -1,6 +1,20 @@
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useRef } from "react";
+import { prefersLessMotion } from "../../utils/motion.js";
+
 export default function ProgressBar({ label, value, total }) {
+  const fill = useRef(null);
   const percent = total === 0 ? 0 : Math.round((value / total) * 100);
   const color = percent === 100 ? "bg-success" : "bg-accent";
+
+  // The bar grows to its value when it appears, and again whenever the value changes.
+  useGSAP(
+    () => {
+      gsap.to(fill.current, { width: `${percent}%`, duration: prefersLessMotion ? 0 : 0.9, ease: "power3.out" });
+    },
+    { dependencies: [percent] }
+  );
 
   return (
     <div>
@@ -16,7 +30,7 @@ export default function ProgressBar({ label, value, total }) {
         aria-valuemax={100}
         className="h-3 overflow-hidden bg-page"
       >
-        <div className={`h-full ${color}`} style={{ width: `${percent}%` }} />
+        <div ref={fill} className={`h-full w-0 ${color}`} />
       </div>
     </div>
   );

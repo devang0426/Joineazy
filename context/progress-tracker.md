@@ -12,11 +12,12 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- The app is built, deployed and documented. Now improving the look and adding motion.
+- The app is built, deployed and documented, with the new look and motion. Left: the
+  demo video, PDF and form.
 
 ## Current Goal
 
-- Feature 11: motion inside the app
+- Record the demo video and submit the PDF through the Google Form
 
 ## Features
 
@@ -32,7 +33,7 @@ Update this file after every meaningful implementation change.
 | 08 | [Analytics](features/08-analytics.md)                       | 22 Dec | Done        |
 | 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | In progress |
 | 10 | [New look](features/10-new-look.md)                         | 21 Dec | Done        |
-| 11 | [Motion inside the app](features/11-in-app-motion.md)       | 21 Dec | Not started |
+| 11 | [Motion inside the app](features/11-in-app-motion.md)       | 21 Dec | Done        |
 
 ## Completed
 
@@ -58,6 +59,9 @@ Update this file after every meaningful implementation change.
 
 - 20 Dec: feature 10. New look and animated landing page, approved by Devang.
 - 20 Dec: one-click demo login for student and professor, on the landing and login pages.
+- 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
+  tracking glides with Flip, new members slide in. Checked with reduced motion and at
+  phone width.
 
 ## In Progress
 

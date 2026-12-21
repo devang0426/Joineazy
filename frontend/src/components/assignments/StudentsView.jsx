@@ -16,7 +16,7 @@ export default function StudentsView({ students, dueDate }) {
         </thead>
         <tbody className="divide-y divide-line">
           {students.map((student) => (
-            <tr key={student.id}>
+            <tr key={student.id} data-flip-id={`student-${student.id}`}>
               <td className="px-4 py-3">
                 {student.name}
                 <span className="block text-sm text-muted">{student.studentId}</span>

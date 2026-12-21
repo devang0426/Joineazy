@@ -19,7 +19,7 @@ Animation that answers what the person did, using the same blocks.
 
 ## Done when
 
-- [ ] Confirming shows the block joining, and completing a group celebrates once
-- [ ] Filtering on the tracking page glides instead of jumping
-- [ ] Analytics numbers end on the exact values
-- [ ] Everything works with reduced motion turned on
+- [x] Confirming shows the block joining, and completing a group celebrates once
+- [x] Filtering on the tracking page glides instead of jumping
+- [x] Analytics numbers end on the exact values
+- [x] Everything works with reduced motion turned on
