@@ -19,7 +19,7 @@ const students = [
   { shape: "square", color: "fill-chalk", name: "Isha" },
   { shape: "square", color: "fill-pink", name: "Arjun" },
   { shape: "square", color: "fill-sky", name: "Zoya" },
-  { shape: "square", color: "fill-tomato", name: "Dev" },
+  { shape: "square", color: "fill-tomato", name: "Riya" },
   { shape: "circle", color: "fill-marigold", name: "You" },
 ];
 
