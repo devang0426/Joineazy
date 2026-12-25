@@ -80,25 +80,25 @@ erDiagram
 
 All paths start with `/api`.
 
-| Method | Path                           | Who       | Purpose                                                      |
-| ------ | ------------------------------ | --------- | ------------------------------------------------------------ |
-| GET    | `/health`                      | Public    | Check the API and database are up                            |
-| POST   | `/auth/register`               | Public    | Create a student account                                     |
-| POST   | `/auth/login`                  | Public    | Get a token                                                  |
-| GET    | `/auth/me`                     | Any       | Current user                                                 |
-| GET    | `/courses`                     | Any       | Student: enrolled courses. Professor: courses taught, counts |
-| GET    | `/courses/:id`                 | Any       | Course with assignments; professors also get its students    |
-| POST   | `/groups`                      | Student   | Create a group (changes in feature 14)                       |
-| GET    | `/groups/me`                   | Student   | My group and its members (changes in feature 14)             |
-| POST   | `/groups/me/members`           | Student   | Add a member (changes in feature 14)                         |
-| DELETE | `/groups/me/members/:userId`   | Student   | Remove a member, or leave (changes in feature 14)            |
-| GET    | `/groups`                      | Professor | All groups (changes in feature 14)                           |
-| GET    | `/assignments/:id`             | Any       | One assignment in my courses, with my status if a student    |
-| POST   | `/assignments`                 | Professor | Create, in a course I teach                                  |
-| PUT    | `/assignments/:id`             | Professor | Edit; course fixed, type locked once acknowledged            |
-| POST   | `/assignments/:id/submission`  | Student   | Acknowledge (replaced in feature 14)                         |
-| GET    | `/assignments/:id/submissions` | Professor | Acknowledgments by group and student (changes in feature 14) |
-| GET    | `/analytics`                   | Professor | Summary counts (changes in feature 16)                       |
+| Method | Path                                 | Who       | Purpose                                                                                 |
+| ------ | ------------------------------------ | --------- | --------------------------------------------------------------------------------------- |
+| GET    | `/health`                            | Public    | Check the API and database are up                                                       |
+| POST   | `/auth/register`                     | Public    | Create a student account                                                                |
+| POST   | `/auth/login`                        | Public    | Get a token                                                                             |
+| GET    | `/auth/me`                           | Any       | Current user                                                                            |
+| GET    | `/courses`                           | Any       | Student: enrolled courses. Professor: courses taught, counts                            |
+| GET    | `/courses/:id`                       | Any       | Course with assignments; professors also get its students                               |
+| GET    | `/courses/:id/group`                 | Student   | My group in this course, with leader and members, or `null`                             |
+| POST   | `/courses/:id/groups`                | Student   | Create a group; I become its leader                                                     |
+| POST   | `/courses/:id/group/members`         | Student   | Leader adds an enrolled student by email or student ID                                  |
+| DELETE | `/courses/:id/group/members/:userId` | Student   | Leader removes a member, or a member leaves                                             |
+| GET    | `/courses/:id/groups`                | Professor | Every group in my course, with leader and members                                       |
+| GET    | `/assignments/:id`                   | Any       | One assignment in my courses. Students also get their status, group, leader and members |
+| POST   | `/assignments`                       | Professor | Create, in a course I teach                                                             |
+| PUT    | `/assignments/:id`                   | Professor | Edit; course fixed, type locked once acknowledged                                       |
+| POST   | `/assignments/:id/acknowledge`       | Student   | Individual: for me. Group: leader only, for the whole group                             |
+| GET    | `/assignments/:id/submissions`       | Professor | Every expected student with status; `?status=` filters                                  |
+| GET    | `/analytics`                         | Professor | Summary counts (changes in feature 16)                                                  |
 
 "Any" means any logged-in user.
 
@@ -111,6 +111,11 @@ All paths start with `/api`.
 - Hiding a page in React is for convenience. The backend makes the real decision.
 - A course or assignment outside your courses returns `404`, so nobody can tell it
   exists. Adding an assignment to someone else's course returns `403`.
+- Group rules live in the controllers: only the leader adds or removes members, the
+  leader cannot leave, members only join a group in a course they are enrolled in,
+  and once a group has acknowledged anything its members are fixed (`409`).
+- Only the leader can acknowledge group work (`403` for members, `409` without a
+  group). It is saved once, for the group, with `acknowledged_by` set to the leader.
 
 ## Invariants
 

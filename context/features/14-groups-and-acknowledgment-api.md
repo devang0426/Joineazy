@@ -43,9 +43,9 @@ Acknowledgment:
 
 ## Done when
 
-- [ ] Leader acknowledges → every member's `GET /assignments/:id` shows acknowledged,
+- [x] Leader acknowledges → every member's `GET /assignments/:id` shows acknowledged,
   by the leader
-- [ ] Non-leader gets `403`; student without a group gets `409`
-- [ ] The same student can lead a group in one course and be a member in another
-- [ ] `?status=pending` returns only pending students
-- [ ] `architecture.md` lists the new endpoints and rules
+- [x] Non-leader gets `403`; student without a group gets `409`
+- [x] The same student can lead a group in one course and be a member in another
+- [x] `?status=pending` returns only pending students
+- [x] `architecture.md` lists the new endpoints and rules

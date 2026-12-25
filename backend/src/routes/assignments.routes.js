@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 import {
-  confirmSubmission,
+  acknowledge,
   createAssignment,
   getAssignment,
   listSubmissions,
@@ -34,5 +34,5 @@ assignmentRoutes.use(requireAuth);
 assignmentRoutes.get("/:id", getAssignment);
 assignmentRoutes.post("/", requireRole("professor"), validate(newAssignmentSchema), createAssignment);
 assignmentRoutes.put("/:id", requireRole("professor"), validate(assignmentSchema), updateAssignment);
-assignmentRoutes.post("/:id/submission", requireRole("student"), confirmSubmission);
+assignmentRoutes.post("/:id/acknowledge", requireRole("student"), acknowledge);
 assignmentRoutes.get("/:id/submissions", requireRole("professor"), listSubmissions);

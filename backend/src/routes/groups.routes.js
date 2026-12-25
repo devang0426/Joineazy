@@ -16,12 +16,11 @@ const memberSchema = z.object({
   emailOrId: z.string("Enter an email or student ID").trim().min(1, "Enter an email or student ID"),
 });
 
-export const groupRoutes = Router();
+// Mounted at /api/courses/:courseId, so mergeParams gives these routes the course id.
+export const groupRoutes = Router({ mergeParams: true });
 
-groupRoutes.use(requireAuth);
-
-groupRoutes.get("/", requireRole("professor"), listGroups);
-groupRoutes.post("/", requireRole("student"), validate(groupSchema), createGroup);
-groupRoutes.get("/me", requireRole("student"), getMyGroup);
-groupRoutes.post("/me/members", requireRole("student"), validate(memberSchema), addMember);
-groupRoutes.delete("/me/members/:userId", requireRole("student"), removeMember);
+groupRoutes.get("/groups", requireAuth, requireRole("professor"), listGroups);
+groupRoutes.post("/groups", requireAuth, requireRole("student"), validate(groupSchema), createGroup);
+groupRoutes.get("/group", requireAuth, requireRole("student"), getMyGroup);
+groupRoutes.post("/group/members", requireAuth, requireRole("student"), validate(memberSchema), addMember);
+groupRoutes.delete("/group/members/:userId", requireAuth, requireRole("student"), removeMember);

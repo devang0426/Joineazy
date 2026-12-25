@@ -19,7 +19,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Feature 14: groups per course and acknowledgment API
+- Feature 15: student dashboard, course page and assignment page
 
 ## Features
 
@@ -43,7 +43,7 @@ Update this file after every meaningful implementation change.
 | -- | ---------------------------------------------------------------------------- | ------ | ----------- |
 | 12 | [Database v2](features/12-database-v2.md)                                    | 25 Dec | Done        |
 | 13 | [Courses API and professor role](features/13-courses-api.md)                 | 25 Dec | Done        |
-| 14 | [Groups and acknowledgment API](features/14-groups-and-acknowledgment-api.md) | 25 Dec | Not started |
+| 14 | [Groups and acknowledgment API](features/14-groups-and-acknowledgment-api.md) | 25 Dec | Done        |
 | 15 | [Student dashboard](features/15-student-dashboard.md)                        | 25 Dec | Not started |
 | 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Not started |
 | 17 | [Feedback and polish](features/17-feedback-and-polish.md)                    | 26 Dec | Not started |
@@ -82,6 +82,11 @@ Update this file after every meaningful implementation change.
   once anyone has acknowledged. Checked with real requests on `round2`. Groups,
   acknowledging, tracking and analytics still use the old tables until features 14
   and 16.
+- 25 Dec: feature 14. Groups live inside a course with a leader. Only the leader
+  acknowledges group work, and every member sees it. Members are fixed once a group
+  has acknowledged. Tracking filters by status. Checked with real requests on
+  `round2`, then reset and reseeded (one pending group assignment added to CS301).
+  Analytics still uses the old columns until feature 16.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.

@@ -46,6 +46,12 @@ const courses = [
         acknowledged: [["asha", -1]],
       },
       {
+        title: "Normalisation case study",
+        description: "Take the given order table to third normal form and explain each step.",
+        type: "group",
+        dueInDays: 4,
+      },
+      {
         title: "SQL query set",
         description: "Write the ten queries in the handout and paste their results.",
         type: "individual",

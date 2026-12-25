@@ -1,54 +1,55 @@
 import { pool, withTransaction } from "../db/pool.js";
 
-const insertMember = `INSERT INTO group_members (group_id, user_id) VALUES ($1, $2)`;
+const insertMember = `INSERT INTO group_members (course_id, user_id, group_id) VALUES ($1, $2, $3)`;
 
-export function createGroup(name, creatorId) {
+// Each group comes with its leader, its members (leader first), and whether it has
+// acknowledged anything yet. Once it has, its members are fixed.
+const selectGroups = `
+  SELECT g.id, g.name, g.leader_id AS "leaderId", leader.name AS "leaderName",
+         EXISTS (SELECT 1 FROM submissions s WHERE s.group_id = g.id) AS "hasAcknowledged",
+         (
+           SELECT json_agg(
+             json_build_object('id', u.id, 'name', u.name, 'email', u.email, 'studentId', u.student_id)
+             ORDER BY u.id <> g.leader_id, gm.joined_at
+           )
+           FROM group_members gm
+           JOIN users u ON u.id = gm.user_id
+           WHERE gm.group_id = g.id
+         ) AS members
+  FROM groups g
+  JOIN users leader ON leader.id = g.leader_id`;
+
+// The leader is also a member, so both rows are saved together.
+export function createGroup(courseId, name, leaderId) {
   return withTransaction(async (client) => {
     const { rows } = await client.query(
-      `INSERT INTO groups (name, created_by) VALUES ($1, $2) RETURNING id`,
-      [name, creatorId]
+      `INSERT INTO groups (course_id, name, leader_id) VALUES ($1, $2, $3) RETURNING id`,
+      [courseId, name, leaderId]
     );
-    await client.query(insertMember, [rows[0].id, creatorId]);
+    await client.query(insertMember, [courseId, leaderId, rows[0].id]);
   });
 }
 
-// The group this student belongs to, with its members, or null.
-export async function findGroupOfStudent(userId) {
-  const { rows: groups } = await pool.query(
-    `SELECT g.id, g.name, g.created_by AS "createdBy"
-     FROM groups g
-     JOIN group_members gm ON gm.group_id = g.id
-     WHERE gm.user_id = $1`,
-    [userId]
-  );
-  if (groups.length === 0) return null;
-
-  const { rows: members } = await pool.query(
-    `SELECT u.id, u.name, u.email, u.student_id AS "studentId"
-     FROM group_members gm
-     JOIN users u ON u.id = gm.user_id
-     WHERE gm.group_id = $1
-     ORDER BY gm.joined_at`,
-    [groups[0].id]
-  );
-  return { ...groups[0], members };
-}
-
-export async function addMember(groupId, userId) {
-  await pool.query(insertMember, [groupId, userId]);
-}
-
-export async function removeMember(groupId, userId) {
-  await pool.query(`DELETE FROM group_members WHERE group_id = $1 AND user_id = $2`, [groupId, userId]);
-}
-
-export async function listGroups() {
+// This student's group in this course, or null.
+export async function findGroupOfStudent(courseId, userId) {
   const { rows } = await pool.query(
-    `SELECT g.id, g.name, COUNT(gm.user_id)::int AS "memberCount"
-     FROM groups g
-     JOIN group_members gm ON gm.group_id = g.id
-     GROUP BY g.id
-     ORDER BY g.name`
+    `${selectGroups}
+     JOIN group_members mine ON mine.group_id = g.id
+     WHERE mine.course_id = $1 AND mine.user_id = $2`,
+    [courseId, userId]
   );
+  return rows[0] ?? null;
+}
+
+export async function listGroups(courseId) {
+  const { rows } = await pool.query(`${selectGroups} WHERE g.course_id = $1 ORDER BY g.name`, [courseId]);
   return rows;
+}
+
+export async function addMember(courseId, groupId, userId) {
+  await pool.query(insertMember, [courseId, userId, groupId]);
+}
+
+export async function removeMember(courseId, userId) {
+  await pool.query(`DELETE FROM group_members WHERE course_id = $1 AND user_id = $2`, [courseId, userId]);
 }

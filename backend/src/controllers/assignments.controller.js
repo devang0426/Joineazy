@@ -37,17 +37,32 @@ export async function updateAssignment(req, res) {
   res.json(await assignments.findAssignmentForProfessor(assignment.id, req.user.id));
 }
 
-export async function confirmSubmission(req, res) {
+// Individual work: the student acknowledges for themselves. Group work: only the
+// leader can, and it counts for every member.
+export async function acknowledge(req, res) {
   const assignment = await submissions.findAssignmentForStudent(req.params.id, req.user.id);
   if (!assignment) return notFound(res);
 
-  await submissions.confirmSubmission(assignment.id, req.user.id);
+  if (assignment.type === "group") {
+    if (!assignment.groupId) return res.status(409).json({ error: "Join a group first" });
+    if (!assignment.isLeader) {
+      return res.status(403).json({ error: "Only your group leader can acknowledge this" });
+    }
+    await submissions.acknowledgeForGroup(assignment.id, assignment.groupId, req.user.id);
+  } else {
+    await submissions.acknowledgeForStudent(assignment.id, req.user.id);
+  }
   res.json(await submissions.findAssignmentForStudent(assignment.id, req.user.id));
 }
 
+const statuses = ["acknowledged", "late", "pending", "overdue"];
+
 export async function listSubmissions(req, res) {
+  const { status } = req.query;
+  if (status && !statuses.includes(status)) return res.status(400).json({ error: "Choose a valid status" });
+
   const assignment = await assignments.findAssignmentForProfessor(req.params.id, req.user.id);
   if (!assignment) return notFound(res);
 
-  res.json(await submissions.listSubmissions(assignment.id));
+  res.json(await submissions.listSubmissions(assignment.id, status));
 }
