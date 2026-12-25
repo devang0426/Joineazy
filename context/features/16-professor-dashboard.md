@@ -33,8 +33,8 @@ and manages assignments inside a course.
 
 ## Done when
 
-- [ ] Dashboard counts match the seed data
-- [ ] Creating a group assignment in a course shows it to that course's students only
-- [ ] Each status filter shows the right students and the count on its chip
-- [ ] The type lock is checked
-- [ ] Every page works at phone width
+- [x] Dashboard counts match the seed data
+- [x] Creating a group assignment in a course shows it to that course's students only
+- [x] Each status filter shows the right students and the count on its chip
+- [x] The type lock is checked
+- [x] Every page works at phone width

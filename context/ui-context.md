@@ -71,8 +71,9 @@ learning platform.
 
 No UI library. Basic components live in `components/ui/`:
 Button, Input, Card, Badge, Tag, Modal, ProgressBar, ErrorMessage, ButtonGroup,
-Breadcrumbs, LoadError (message with Try again and Back to home) and SkeletonCards
-(placeholder cards while a page loads).
+Breadcrumbs, LoadError (message with Try again and Back to home), SkeletonCards
+(placeholder cards while a page loads) and StatusBar (one bar split by status, with
+the counts written below).
 
 `components/blocks/BlockStage` draws the nine blocks. Give it a formation name from
 `formations.js` and it moves them there.
@@ -110,6 +111,18 @@ Built with GSAP.
   group leader, "Waiting for <leader>" for members, "Join or create a group" for
   students without one, and who acknowledged once it is done. The group card below
   shows progress blocks and each member's status.
+- **Professor dashboard (`/professor`):** four stat tiles (courses, students,
+  assignments, acknowledged %), then a grid of course cards with student and assignment
+  counts, an acknowledged bar and a red "N overdue" badge.
+- **Professor course (`/professor/courses/:id`):** tabs for Assignments (type, due date,
+  a `StatusBar` split by status, View submissions and Edit), Students (group and how
+  many acknowledged) and Groups (leader and members). One main action: New assignment.
+- **Assignment form:** the course comes from the page; Individual or Group, locked with
+  a note once anyone has acknowledged.
+- **Tracking (`/professor/assignments/:id`):** Groups or Students view, and status
+  chips with counts. The API applies the filter, and the list fades while it answers.
+  Group work shows who acknowledged and when.
+- **Analytics:** a course filter above the tiles and charts.
 - **Loading and errors:** skeleton cards while loading; a card with Try again and Back
   to home when loading fails.
 - **Forms:** one column, label above the input, error text below it.

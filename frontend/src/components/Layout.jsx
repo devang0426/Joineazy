@@ -5,9 +5,10 @@ import Button from "./ui/Button.jsx";
 
 const links = {
   student: [{ to: "/courses", label: "Courses" }],
+  // `end` keeps Dashboard from staying marked on the pages below it, like Analytics.
   professor: [
-    { to: "/admin/assignments", label: "Assignments" },
-    { to: "/admin/analytics", label: "Analytics" },
+    { to: "/professor", label: "Dashboard", end: true },
+    { to: "/professor/analytics", label: "Analytics" },
   ],
 };
 
@@ -24,8 +25,8 @@ export default function Layout() {
           <Logo />
 
           <nav className="order-last flex w-full gap-1 md:order-none md:w-auto">
-            {links[user.role].map(({ to, label }) => (
-              <NavLink key={to} to={to} className={linkClass}>
+            {links[user.role].map(({ to, label, end }) => (
+              <NavLink key={to} to={to} end={end} className={linkClass}>
                 {label}
               </NavLink>
             ))}

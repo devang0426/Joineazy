@@ -98,7 +98,7 @@ All paths start with `/api`.
 | PUT    | `/assignments/:id`                   | Professor | Edit; course fixed, type locked once acknowledged                                       |
 | POST   | `/assignments/:id/acknowledge`       | Student   | Individual: for me. Group: leader only, for the whole group                             |
 | GET    | `/assignments/:id/submissions`       | Professor | Every expected student with status; `?status=` filters                                  |
-| GET    | `/analytics`                         | Professor | Summary counts (changes in feature 16)                                                  |
+| GET    | `/analytics`                         | Professor | Counts and completion for my courses; `?courseId=` picks one |
 
 "Any" means any logged-in user.
 

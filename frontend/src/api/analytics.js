@@ -1,3 +1,4 @@
 import { request } from "./client.js";
 
-export const getAnalytics = () => request("/analytics");
+// Without a course, the numbers cover all of the professor's courses.
+export const getAnalytics = (courseId) => request(`/analytics${courseId ? `?courseId=${courseId}` : ""}`);

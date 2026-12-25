@@ -19,7 +19,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Feature 16: professor dashboard and course management
+- Feature 17: feedback and polish
 
 ## Features
 
@@ -45,7 +45,7 @@ Update this file after every meaningful implementation change.
 | 13 | [Courses API and professor role](features/13-courses-api.md)                 | 25 Dec | Done        |
 | 14 | [Groups and acknowledgment API](features/14-groups-and-acknowledgment-api.md) | 25 Dec | Done        |
 | 15 | [Student dashboard](features/15-student-dashboard.md)                        | 25 Dec | Done        |
-| 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Not started |
+| 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Done        |
 | 17 | [Feedback and polish](features/17-feedback-and-polish.md)                    | 26 Dec | Not started |
 | 18 | [Round 2 deploy and document](features/18-round2-deploy-and-document.md)     | 26 Dec | Not started |
 
@@ -93,6 +93,11 @@ Update this file after every meaningful implementation change.
   join prompt for students without a group. Checked in headless Chrome at desktop,
   tablet and phone width with Asha, Rohan, Kabir and Isha. The professor pages stay
   broken until feature 16.
+- 25 Dec: feature 16. Professor dashboard with totals and course cards, course page
+  with assignments, students and groups, Individual or Group in the form (locked once
+  acknowledged), status chips on tracking sent to the API, analytics per course, and
+  `/admin` moved to `/professor`. Checked in headless Chrome at desktop and phone
+  width; the dashboard, course cards and analytics agree.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.

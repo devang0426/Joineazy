@@ -9,15 +9,16 @@ const statuses = {
   completed: { label: "Completed", icon: CircleCheckBig, color: "bg-success-soft text-success" },
 };
 
-export default function Badge({ status }) {
-  const { label, icon: Icon, color } = statuses[status];
+// `label` replaces the word, as in "3 overdue".
+export default function Badge({ status, label }) {
+  const { label: word, icon: Icon, color } = statuses[status];
 
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap ${color}`}
     >
       <Icon className="h-4 w-4" aria-hidden="true" />
-      {label}
+      {label ?? word}
     </span>
   );
 }

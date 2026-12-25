@@ -86,6 +86,6 @@ frontend/src/
   hooks/          useAction.js for forms and buttons, useLoad.js for page data,
                   useAnimateAdded.js to animate items that just appeared
   utils/          dates.js, status.js
-  pages/          auth/, student/, admin/
+  pages/          auth/, student/, professor/
   index.css       Tailwind import and design tokens
 ```

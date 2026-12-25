@@ -1,8 +1,8 @@
 import { formatDate } from "../../utils/dates.js";
-import { getStatus } from "../../utils/status.js";
 import Badge from "../ui/Badge.jsx";
 
-export default function StudentsView({ students, dueDate }) {
+// For group work every member shows the leader's acknowledgment, with who made it.
+export default function StudentsView({ students, type }) {
   return (
     <div className="overflow-x-auto bg-surface">
       <table className="w-full text-left">
@@ -11,7 +11,7 @@ export default function StudentsView({ students, dueDate }) {
             <th className="px-4 py-3 font-medium">Student</th>
             <th className="px-4 py-3 font-medium">Status</th>
             <th className="px-4 py-3 font-medium">Group</th>
-            <th className="px-4 py-3 font-medium">Confirmed on</th>
+            <th className="px-4 py-3 font-medium">Acknowledged on</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-line">
@@ -22,11 +22,14 @@ export default function StudentsView({ students, dueDate }) {
                 <span className="block text-sm text-muted">{student.studentId}</span>
               </td>
               <td className="px-4 py-3">
-                <Badge status={getStatus(student.confirmedAt, dueDate)} />
+                <Badge status={student.status} />
               </td>
               <td className="px-4 py-3">{student.groupName ?? "No group"}</td>
               <td className="px-4 py-3 text-sm whitespace-nowrap text-muted">
-                {student.confirmedAt ? formatDate(student.confirmedAt) : "Not yet"}
+                {student.acknowledgedAt ? formatDate(student.acknowledgedAt) : "Not yet"}
+                {type === "group" && student.acknowledgedBy && (
+                  <span className="block">by {student.acknowledgedBy}</span>
+                )}
               </td>
             </tr>
           ))}

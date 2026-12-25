@@ -2,11 +2,12 @@ import { Navigate, Route, Routes } from "react-router";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
-import Analytics from "./pages/admin/Analytics.jsx";
-import AssignmentTracking from "./pages/admin/AssignmentTracking.jsx";
-import EditAssignment from "./pages/admin/EditAssignment.jsx";
-import ManageAssignments from "./pages/admin/ManageAssignments.jsx";
 import Landing from "./pages/Landing.jsx";
+import Analytics from "./pages/professor/Analytics.jsx";
+import AssignmentTracking from "./pages/professor/AssignmentTracking.jsx";
+import CourseOverview from "./pages/professor/CourseOverview.jsx";
+import Dashboard from "./pages/professor/Dashboard.jsx";
+import EditAssignment from "./pages/professor/EditAssignment.jsx";
 import Login from "./pages/auth/Login.jsx";
 import Register from "./pages/auth/Register.jsx";
 import AssignmentDetails from "./pages/student/AssignmentDetails.jsx";
@@ -14,7 +15,7 @@ import CourseDetails from "./pages/student/CourseDetails.jsx";
 import Courses from "./pages/student/Courses.jsx";
 import MyGroup from "./pages/student/MyGroup.jsx";
 
-const homePages = { student: "/courses", professor: "/admin/assignments" };
+const homePages = { student: "/courses", professor: "/professor" };
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -43,11 +44,14 @@ export default function App() {
 
       <Route element={<ProtectedRoute role="professor" />}>
         <Route element={<Layout />}>
-          <Route path="/admin/assignments" element={<ManageAssignments />} />
-          <Route path="/admin/assignments/new" element={<EditAssignment />} />
-          <Route path="/admin/assignments/:id" element={<AssignmentTracking />} />
-          <Route path="/admin/assignments/:id/edit" element={<EditAssignment />} />
-          <Route path="/admin/analytics" element={<Analytics />} />
+          <Route path="/professor" element={<Dashboard />} />
+          <Route path="/professor/courses/:id" element={<CourseOverview />} />
+          <Route path="/professor/courses/:courseId/assignments/new" element={<EditAssignment />} />
+          <Route path="/professor/assignments/:id" element={<AssignmentTracking />} />
+          <Route path="/professor/assignments/:id/edit" element={<EditAssignment />} />
+          <Route path="/professor/analytics" element={<Analytics />} />
+          {/* Addresses from Round 1 */}
+          <Route path="/admin/*" element={<Navigate to="/professor" replace />} />
         </Route>
       </Route>
 

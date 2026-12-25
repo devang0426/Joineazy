@@ -10,7 +10,7 @@ export default function CompletionChart({ title, description, rows, emptyMessage
       {rows.length === 0 && <p className="text-muted">{emptyMessage}</p>}
       <div className="space-y-4">
         {rows.map((row) => (
-          <ProgressBar key={row.id} label={row.name} value={row.confirmed} total={row.expected} />
+          <ProgressBar key={row.id} label={row.name} value={row.acknowledged} total={row.expected} />
         ))}
       </div>
     </Card>

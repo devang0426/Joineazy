@@ -60,8 +60,8 @@ export async function acknowledgeForGroup(assignmentId, groupId, leaderId) {
 export async function listSubmissions(assignmentId, status) {
   const { rows } = await pool.query(
     `SELECT u.id, u.name, u.student_id AS "studentId", g.id AS "groupId",
-            g.name AS "groupName", es.status, es.acknowledged_at AS "acknowledgedAt",
-            ack.name AS "acknowledgedBy"
+            g.name AS "groupName", COALESCE(g.leader_id = u.id, false) AS "isLeader",
+            es.status, es.acknowledged_at AS "acknowledgedAt", ack.name AS "acknowledgedBy"
      FROM expected_submissions es
      JOIN users u ON u.id = es.user_id
      LEFT JOIN groups g ON g.id = es.group_id
