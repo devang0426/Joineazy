@@ -8,6 +8,9 @@ from one dashboard.
 
 - **Live app:** https://joineazy-psi.vercel.app
 - **Live API:** https://backend-one-sand-32.vercel.app/api/health
+- **Demo video (2 min):** [docs/demo/joineazy-round2-demo.webm](docs/demo/joineazy-round2-demo.webm):
+  the full flow for a group leader, a member, a student without a group and the
+  professor, then how it is built
 
 ![A group leader acknowledges a group assignment for the whole team](docs/screenshots/leader-acknowledges.gif)
 
