@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus, Users } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 import { getCourse } from "../../api/courses.js";
@@ -6,6 +6,7 @@ import { listGroups } from "../../api/groups.js";
 import CourseAssignmentList from "../../components/courses/CourseAssignmentList.jsx";
 import CourseGroupList from "../../components/courses/CourseGroupList.jsx";
 import CourseStudentTable from "../../components/courses/CourseStudentTable.jsx";
+import NewGroupForm from "../../components/courses/NewGroupForm.jsx";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.jsx";
 import Button from "../../components/ui/Button.jsx";
 import ButtonGroup from "../../components/ui/ButtonGroup.jsx";
@@ -16,13 +17,18 @@ import { useLoad } from "../../hooks/useLoad.js";
 export default function CourseOverview() {
   const { id } = useParams();
   const [tab, setTab] = useState("Assignments");
-  const { data, loading, error, reload } = useLoad(
-    async () => {
-      const [course, groups] = await Promise.all([getCourse(id), listGroups(id)]);
-      return { course, groups };
-    },
-    [id]
-  );
+  const [creatingGroup, setCreatingGroup] = useState(false);
+  async function load() {
+    const [course, groups] = await Promise.all([getCourse(id), listGroups(id)]);
+    return { course, groups };
+  }
+  const { data, setData, loading, error, reload } = useLoad(load, [id]);
+
+  // After a new group, fetch again quietly so the Students tab shows it too.
+  async function handleGroupCreated() {
+    setCreatingGroup(false);
+    setData(await load());
+  }
 
   if (loading) return <SkeletonCards count={4} className="md:grid-cols-2" />;
   if (error) return <LoadError message={error} onRetry={reload} />;
@@ -60,7 +66,24 @@ export default function CourseOverview() {
       {tab === "Students" && (
         <CourseStudentTable students={course.students} assignmentCount={course.assignments.length} />
       )}
-      {tab === "Groups" && <CourseGroupList groups={groups} />}
+      {tab === "Groups" && (
+        <div className="space-y-4">
+          {creatingGroup ? (
+            <NewGroupForm
+              courseId={course.id}
+              students={course.students}
+              onCreated={handleGroupCreated}
+              onCancel={() => setCreatingGroup(false)}
+            />
+          ) : (
+            <Button variant="secondary" onClick={() => setCreatingGroup(true)}>
+              <Users className="h-5 w-5" aria-hidden="true" />
+              New group
+            </Button>
+          )}
+          <CourseGroupList groups={groups} />
+        </div>
+      )}
     </div>
   );
 }

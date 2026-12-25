@@ -48,7 +48,7 @@ New accounts made in the app are always students, and they start with no courses
 | Area            | Round 1                                | Round 2                                                                  |
 | --------------- | -------------------------------------- | ------------------------------------------------------------------------ |
 | Structure       | One flat list of assignments           | Courses, each with a professor, enrolled students, groups and assignments |
-| Groups          | One group per student, made by a "creator" | One group per student **in each course**, with a **leader**              |
+| Groups          | One group per student, made by a "creator" | One group per student **in each course**, with a **leader**, made by a student or the professor |
 | Assignment type | Given to everyone or to chosen groups  | **Individual** or **Group**, given to everyone in the course             |
 | Acknowledgment  | Each student confirms for themselves   | Individual: each student. Group: **only the leader, once for the group** |
 | Statuses        | Confirmed, late, not yet               | **Acknowledged, Late, Pending, Overdue**, with icons                      |
@@ -62,7 +62,8 @@ open the OneDrive link, and acknowledge in two steps. Group members see who lead
 group and whether the leader has acknowledged.
 
 **Professors** see a dashboard of the courses they teach, open a course to see its
-assignments, students and groups, create and edit assignments in a course, track
+assignments, students and groups, create and edit assignments in a course, put
+students who have no group yet into a new group and choose its leader, track
 acknowledgments by student or by group with status filters, and see analytics for
 one course or all of them.
 
@@ -70,8 +71,10 @@ The brief leaves some behaviour open. These are the rules the app follows:
 
 - Courses and enrollments come from the seed. There is no screen to create them.
 - Every assignment goes to the whole course. Its type decides who acknowledges.
-- A student is in at most one group per course. Whoever starts the group leads it.
-  Only the leader adds or removes members, and the leader cannot leave.
+- A student is in at most one group per course. A group is started either by a
+  student, who then leads it, or by the professor, who picks the members and the
+  leader from students without a group. Either way, only the leader adds or removes
+  members afterwards, and the leader cannot leave.
 - Group work is acknowledged once by the leader and counts for every member.
   Members without a group cannot acknowledge group work, and the page tells them so.
 - Once a group has acknowledged anything, its members are fixed, so the record of
@@ -375,6 +378,7 @@ logged-in user.
 | GET    | `/courses/:id`                       | Any       | A course with its assignments; professors also get its students               |
 | GET    | `/courses/:id/group`                 | Student   | My group in this course, with leader and members, or `null`                   |
 | POST   | `/courses/:id/groups`                | Student   | Start a group; I become its leader                                            |
+| POST   | `/courses/:id/groups`                | Professor | Make a group from enrolled students without one, with a chosen leader         |
 | POST   | `/courses/:id/group/members`         | Student   | Leader adds an enrolled student by email or student ID                        |
 | DELETE | `/courses/:id/group/members/:userId` | Student   | Leader removes a member, or a member leaves                                   |
 | GET    | `/courses/:id/groups`                | Professor | Every group in my course, with leader, members and whether it acknowledged    |
@@ -399,8 +403,11 @@ the page shows as it is.
 // POST /auth/login
 { "email": "asha@example.com", "password": "..." }
 
-// POST /courses/:id/groups
+// POST /courses/:id/groups, as a student
 { "name": "Team Alpha" }
+
+// POST /courses/:id/groups, as a professor (the leader is also a member)
+{ "name": "Team Gamma", "leaderId": 8, "memberIds": [7] }
 
 // POST /courses/:id/group/members
 { "emailOrId": "S102" }

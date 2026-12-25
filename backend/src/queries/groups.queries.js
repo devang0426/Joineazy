@@ -19,14 +19,17 @@ const selectGroups = `
   FROM groups g
   JOIN users leader ON leader.id = g.leader_id`;
 
-// The leader is also a member, so both rows are saved together.
-export function createGroup(courseId, name, leaderId) {
+// The leader is also a member. The group and all its members are saved together,
+// so a failure leaves no half-made group behind.
+export function createGroup(courseId, name, leaderId, otherMemberIds = []) {
   return withTransaction(async (client) => {
     const { rows } = await client.query(
       `INSERT INTO groups (course_id, name, leader_id) VALUES ($1, $2, $3) RETURNING id`,
       [courseId, name, leaderId]
     );
-    await client.query(insertMember, [courseId, leaderId, rows[0].id]);
+    for (const userId of [leaderId, ...otherMemberIds]) {
+      await client.query(insertMember, [courseId, userId, rows[0].id]);
+    }
   });
 }
 

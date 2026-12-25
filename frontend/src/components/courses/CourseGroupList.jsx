@@ -3,7 +3,7 @@ import Card from "../ui/Card.jsx";
 import Tag from "../ui/Tag.jsx";
 
 export default function CourseGroupList({ groups }) {
-  if (groups.length === 0) return <p className="text-muted">No groups yet. Students create their own.</p>;
+  if (groups.length === 0) return <p className="text-muted">No groups yet. Create one, or let students start their own.</p>;
 
   return (
     <div className="grid items-start gap-4 md:grid-cols-2">

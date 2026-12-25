@@ -1,5 +1,5 @@
 import { UNIQUE_VIOLATION } from "../db/pool.js";
-import { findCourseForProfessor, findCourseForStudent } from "../queries/courses.queries.js";
+import { findCourseForProfessor, findCourseForStudent, listStudents } from "../queries/courses.queries.js";
 import * as groups from "../queries/groups.queries.js";
 import { findStudentByEmailOrId } from "../queries/users.queries.js";
 
@@ -31,6 +31,33 @@ export async function createGroup(req, res) {
     return res.status(409).json({ error: "You are already in a group in this course" });
   }
   res.status(201).json(await groups.findGroupOfStudent(course.id, req.user.id));
+}
+
+// A professor makes a group from students enrolled in their course who are not in a
+// group yet, and chooses its leader. From then on it works like any other group.
+export async function createGroupForStudents(req, res) {
+  const course = await findCourseForProfessor(req.params.courseId, req.user.id);
+  if (!course) return courseNotFound(res);
+
+  const { name, leaderId } = req.body;
+  const otherMemberIds = [...new Set(req.body.memberIds)].filter((id) => id !== leaderId);
+  const enrolled = await listStudents(course.id);
+
+  for (const id of [leaderId, ...otherMemberIds]) {
+    const student = enrolled.find((s) => s.id === id);
+    if (!student) return res.status(400).json({ error: "Every member must be enrolled in this course" });
+    if (student.groupName) {
+      return res.status(409).json({ error: `${student.name} is already in ${student.groupName}` });
+    }
+  }
+
+  try {
+    await groups.createGroup(course.id, name, leaderId, otherMemberIds);
+  } catch (err) {
+    if (err.code !== UNIQUE_VIOLATION) throw err;
+    return res.status(409).json({ error: "One of these students has just joined another group. Try again." });
+  }
+  res.status(201).json(await groups.findGroupOfStudent(course.id, leaderId));
 }
 
 export async function addMember(req, res) {

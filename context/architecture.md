@@ -90,6 +90,7 @@ All paths start with `/api`.
 | GET    | `/courses/:id`                       | Any       | Course with assignments; professors also get its students                               |
 | GET    | `/courses/:id/group`                 | Student   | My group in this course, with leader and members, or `null`                             |
 | POST   | `/courses/:id/groups`                | Student   | Create a group; I become its leader                                                     |
+| POST   | `/courses/:id/groups`                | Professor | `{ name, leaderId, memberIds }` from enrolled students without a group                  |
 | POST   | `/courses/:id/group/members`         | Student   | Leader adds an enrolled student by email or student ID                                  |
 | DELETE | `/courses/:id/group/members/:userId` | Student   | Leader removes a member, or a member leaves                                             |
 | GET    | `/courses/:id/groups`                | Professor | Every group in my course, with leader and members                                       |
@@ -111,6 +112,9 @@ All paths start with `/api`.
 - Hiding a page in React is for convenience. The backend makes the real decision.
 - A course or assignment outside your courses returns `404`, so nobody can tell it
   exists. Adding an assignment to someone else's course returns `403`.
+- A professor can also make a group in their own course, choosing the leader and
+  members from enrolled students without a group (`400` if not enrolled, `409` if
+  already grouped). It is saved in one transaction.
 - Group rules live in the controllers: only the leader adds or removes members, the
   leader cannot leave, members only join a group in a course they are enrolled in,
   and once a group has acknowledged anything its members are fixed (`409`).

@@ -48,6 +48,7 @@ Update this file after every meaningful implementation change.
 | 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Done        |
 | 17 | [Feedback and polish](features/17-feedback-and-polish.md)                    | 25 Dec | Done        |
 | 18 | [Round 2 deploy and document](features/18-round2-deploy-and-document.md)     | 26 Dec | In progress |
+| 19 | [Professors can make groups](features/19-professor-groups.md)                | 25 Dec | Done        |
 
 ## Completed
 
@@ -107,6 +108,9 @@ Update this file after every meaningful implementation change.
   choices. `round2` reset and reseeded, pushed to GitHub. The live API now uses
   `round2`; both roles checked on the live site in headless Chrome at desktop and
   phone width, with no console errors or sideways scrolling.
+- 25 Dec: feature 19, asked for by Devang. A professor can make a group from
+  students without one and choose its leader, on the course page's Groups tab.
+  Checked with real requests and in headless Chrome on `round2`.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.
