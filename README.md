@@ -107,15 +107,15 @@ The brief leaves some behaviour open. These are the rules the app follows:
 | -------------------------------------------------------------- | --------------------------------------------------------------------- |
 | ![Leader view](docs/screenshots/05-assignment-leader.png)      | ![Member view](docs/screenshots/06-assignment-member-waiting.png)     |
 
-**Professor: dashboard, course page and new assignment**
+**Professor: dashboard, course page, new assignment and new group**
 
 | Dashboard                                                         | Course page                                                     |
 | ----------------------------------------------------------------- | --------------------------------------------------------------- |
 | ![Professor dashboard](docs/screenshots/08-professor-dashboard.png) | ![Professor course page](docs/screenshots/09-professor-course.png) |
 
-| New assignment                                                 |
-| -------------------------------------------------------------- |
-| ![New assignment form](docs/screenshots/12-new-assignment.png) |
+| New assignment                                                 | New group: pick students without a group, then the leader                     |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| ![New assignment form](docs/screenshots/12-new-assignment.png) | ![New group form](docs/screenshots/15-professor-new-group.png)                |
 
 **Professor: tracking with the Overdue filter, and analytics**
 
