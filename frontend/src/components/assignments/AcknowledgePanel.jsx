@@ -30,6 +30,7 @@ export default function AcknowledgePanel({ assignment, onAcknowledged }) {
         assignmentId={id}
         title="Acknowledge your submission"
         note="Only acknowledge once your work is in OneDrive. Your professor will see it, and it cannot be undone."
+        doneMessage="Acknowledged"
         onAcknowledged={onAcknowledged}
       />
     );
@@ -52,6 +53,7 @@ export default function AcknowledgePanel({ assignment, onAcknowledged }) {
         assignmentId={id}
         title="Acknowledge for your group"
         note={`This acknowledges for all ${members.length} members of ${groupName}. Only do it once your group's work is in OneDrive. It cannot be undone.`}
+        doneMessage={`Acknowledged for ${groupName}`}
         onAcknowledged={onAcknowledged}
       />
     );

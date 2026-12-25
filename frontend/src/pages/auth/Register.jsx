@@ -3,34 +3,40 @@ import AuthLayout from "../../components/AuthLayout.jsx";
 import Button from "../../components/ui/Button.jsx";
 import ErrorMessage from "../../components/ui/ErrorMessage.jsx";
 import Input from "../../components/ui/Input.jsx";
+import PasswordInput from "../../components/ui/PasswordInput.jsx";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useAction } from "../../hooks/useAction.js";
+import { useFieldErrors } from "../../hooks/useFieldErrors.js";
+import { emailRule, nameRule, newPasswordRule, studentIdRule } from "../../utils/validation.js";
+
+const rules = { name: nameRule, email: emailRule, studentId: studentIdRule, password: newPasswordRule };
 
 export default function Register() {
   const { register } = useAuth();
   const { run, running, error } = useAction(register);
+  const { errors, onBlur, onChange, checkAll } = useFieldErrors(rules);
 
   function handleSubmit(event) {
     event.preventDefault();
-    run(Object.fromEntries(new FormData(event.target)));
+    const values = Object.fromEntries(new FormData(event.target));
+    if (checkAll(values)) run(values);
   }
 
   return (
     <AuthLayout title="Create a student account" formation="members">
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <Input label="Full name" name="name" autoComplete="name" required />
-        <Input label="Email" name="email" type="email" autoComplete="email" required />
-        <Input label="Student ID" name="studentId" autoComplete="off" required />
-        <Input
-          label="Password (at least 8 characters)"
+      <form noValidate onSubmit={handleSubmit} onBlur={onBlur} onChange={onChange} className="space-y-4">
+        <Input label="Full name" name="name" autoComplete="name" error={errors.name} />
+        <Input label="Email" name="email" type="email" autoComplete="email" error={errors.email} />
+        <Input label="Student ID" name="studentId" autoComplete="off" error={errors.studentId} />
+        <PasswordInput
+          label="Password"
           name="password"
-          type="password"
           autoComplete="new-password"
-          minLength={8}
-          required
+          hint="At least 8 characters"
+          error={errors.password}
         />
         <ErrorMessage message={error} />
-        <Button type="submit" disabled={running} className="w-full">
+        <Button type="submit" loading={running} className="w-full">
           {running ? "Creating account..." : "Create account"}
         </Button>
       </form>

@@ -1,14 +1,18 @@
 import { useState } from "react";
 import { acknowledge } from "../../api/assignments.js";
 import { useAction } from "../../hooks/useAction.js";
+import { showToast } from "../../utils/toast.js";
 import Button from "../ui/Button.jsx";
 import ErrorMessage from "../ui/ErrorMessage.jsx";
 import Modal from "../ui/Modal.jsx";
 
 // Two steps: the first button only opens the dialog, the second one saves.
-export default function Acknowledge({ assignmentId, title, note, onAcknowledged }) {
+export default function Acknowledge({ assignmentId, title, note, doneMessage, onAcknowledged }) {
   const [open, setOpen] = useState(false);
-  const { run, running, error } = useAction(async () => onAcknowledged(await acknowledge(assignmentId)));
+  const { run, running, error } = useAction(async () => {
+    onAcknowledged(await acknowledge(assignmentId));
+    showToast(doneMessage);
+  });
 
   return (
     <>
@@ -21,7 +25,7 @@ export default function Acknowledge({ assignmentId, title, note, onAcknowledged 
           <Button variant="secondary" onClick={() => setOpen(false)}>
             Cancel
           </Button>
-          <Button onClick={run} disabled={running}>
+          <Button onClick={run} loading={running}>
             Acknowledge
           </Button>
         </div>

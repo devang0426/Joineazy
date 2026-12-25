@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import Welcome from "./components/Welcome.jsx";
 import { useAuth } from "./context/AuthContext.jsx";
 import Landing from "./pages/Landing.jsx";
 import Analytics from "./pages/professor/Analytics.jsx";
@@ -18,9 +19,10 @@ import MyGroup from "./pages/student/MyGroup.jsx";
 const homePages = { student: "/courses", professor: "/professor" };
 
 export default function App() {
-  const { user, loading } = useAuth();
+  const { user, loading, greeting } = useAuth();
 
   if (loading) return <p className="p-8 text-center text-muted">Loading...</p>;
+  if (greeting) return <Welcome message={greeting} />;
 
   const home = <Navigate to={user ? homePages[user.role] : "/"} replace />;
 

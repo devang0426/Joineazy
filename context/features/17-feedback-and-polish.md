@@ -27,7 +27,7 @@ and completing something feels finished.
 
 ## Done when
 
-- [ ] Every form shows its loading state and field errors
-- [ ] The checkmark plays once on acknowledge and not on reload
-- [ ] Everything works with reduced motion turned on
-- [ ] Keyboard only: login, open a course, acknowledge
+- [x] Every form shows its loading state and field errors
+- [x] The checkmark plays once on acknowledge and not on reload
+- [x] Everything works with reduced motion turned on
+- [x] Keyboard only: login, open a course, acknowledge

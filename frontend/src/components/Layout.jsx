@@ -2,6 +2,7 @@ import { NavLink, Outlet } from "react-router";
 import { useAuth } from "../context/AuthContext.jsx";
 import Logo from "./Logo.jsx";
 import Button from "./ui/Button.jsx";
+import Toaster from "./ui/Toaster.jsx";
 
 const links = {
   student: [{ to: "/courses", label: "Courses" }],
@@ -44,6 +45,7 @@ export default function Layout() {
       <main className="mx-auto max-w-5xl px-4 py-10">
         <Outlet />
       </main>
+      <Toaster />
     </>
   );
 }

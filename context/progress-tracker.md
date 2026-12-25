@@ -19,7 +19,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Feature 17: feedback and polish
+- Feature 18: Round 2 deploy and document
 
 ## Features
 
@@ -46,7 +46,7 @@ Update this file after every meaningful implementation change.
 | 14 | [Groups and acknowledgment API](features/14-groups-and-acknowledgment-api.md) | 25 Dec | Done        |
 | 15 | [Student dashboard](features/15-student-dashboard.md)                        | 25 Dec | Done        |
 | 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Done        |
-| 17 | [Feedback and polish](features/17-feedback-and-polish.md)                    | 26 Dec | Not started |
+| 17 | [Feedback and polish](features/17-feedback-and-polish.md)                    | 25 Dec | Done        |
 | 18 | [Round 2 deploy and document](features/18-round2-deploy-and-document.md)     | 26 Dec | Not started |
 
 ## Completed
@@ -98,6 +98,10 @@ Update this file after every meaningful implementation change.
   acknowledged), status chips on tracking sent to the API, analytics per course, and
   `/admin` moved to `/professor`. Checked in headless Chrome at desktop and phone
   width; the dashboard, course cards and analytics agree.
+- 25 Dec: feature 17. Field errors on login and register, show/hide password, button
+  spinners, a shake on a wrong password, a short welcome, toasts, and an animated
+  check when acknowledging. Checked in headless Chrome, keyboard only and with
+  reduced motion.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.

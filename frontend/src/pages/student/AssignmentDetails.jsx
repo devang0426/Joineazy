@@ -5,12 +5,12 @@ import AcknowledgePanel from "../../components/assignments/AcknowledgePanel.jsx"
 import GroupProgress from "../../components/assignments/GroupProgress.jsx";
 import MemberList from "../../components/assignments/MemberList.jsx";
 import TypeTag from "../../components/assignments/TypeTag.jsx";
-import Badge from "../../components/ui/Badge.jsx";
 import Breadcrumbs from "../../components/ui/Breadcrumbs.jsx";
 import Button from "../../components/ui/Button.jsx";
 import Card from "../../components/ui/Card.jsx";
 import LoadError from "../../components/ui/LoadError.jsx";
 import SkeletonCards from "../../components/ui/SkeletonCards.jsx";
+import StatusPop from "../../components/ui/StatusPop.jsx";
 import { useLoad } from "../../hooks/useLoad.js";
 import { formatDate } from "../../utils/dates.js";
 
@@ -32,7 +32,7 @@ export default function AssignmentDetails() {
         />
         <div className="flex items-start justify-between gap-4">
           <h1 className="min-w-0 text-4xl leading-tight font-extrabold tracking-tight break-words">{title}</h1>
-          <Badge status={status} />
+          <StatusPop status={status} />
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-3 text-muted">
           <TypeTag type={type} />
@@ -55,7 +55,7 @@ export default function AssignmentDetails() {
         <Card className="space-y-3">
           <h2 className="text-xl font-bold break-words">{groupName}</h2>
           <GroupProgress members={members} />
-          <MemberList members={members} />
+          <MemberList members={members} celebrate />
         </Card>
       )}
     </div>

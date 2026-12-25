@@ -72,8 +72,18 @@ learning platform.
 No UI library. Basic components live in `components/ui/`:
 Button, Input, Card, Badge, Tag, Modal, ProgressBar, ErrorMessage, ButtonGroup,
 Breadcrumbs, LoadError (message with Try again and Back to home), SkeletonCards
-(placeholder cards while a page loads) and StatusBar (one bar split by status, with
-the counts written below).
+(placeholder cards while a page loads), StatusBar (one bar split by status, with
+the counts written below), StatusPop (a badge that celebrates when it turns to done),
+PasswordInput (with a show/hide button) and Toaster.
+
+- `Button` takes `loading`: a spinner, and disabled while the request runs.
+- `Input` takes `hint` (shown under the field until there is an error) and `error`
+  (red border, icon and text, linked with `aria-describedby`).
+- Forms use `noValidate` and `useFieldErrors` from `hooks/`, with the rules in
+  `utils/validation.js`: a field is checked when the person leaves it, again as they
+  fix it, and every field on submit.
+- Toasts: call `showToast("Changes saved")` from `utils/toast.js`. The `Toaster` in the
+  layout shows it for a few seconds in a polite live region.
 
 `components/blocks/BlockStage` draws the nine blocks. Give it a formation name from
 `formations.js` and it moves them there.
@@ -91,6 +101,11 @@ Built with GSAP.
 - Group progress is one block per member. Blocks fill when a member acknowledges (or
   the leader does, for group work) and close up into one piece when the group is done.
 - `ProgressBar` grows to its value with GSAP; its width is not an inline style.
+- A wrong password shakes the login form once.
+- After logging in, "Welcome back, <name>" shows for under a second.
+- Acknowledging: the status badge pops and its check draws itself, the group's
+  blocks join, and each member's badge ticks in turn. These play only when the status
+  changes on the open page, never on a reload.
 
 ## Layout Patterns
 

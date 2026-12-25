@@ -5,6 +5,7 @@ import { removeMember } from "../../api/groups.js";
 import { useAuth } from "../../context/AuthContext.jsx";
 import { useAction } from "../../hooks/useAction.js";
 import { useAnimateAdded } from "../../hooks/useAnimateAdded.js";
+import { showToast } from "../../utils/toast.js";
 import Button from "../ui/Button.jsx";
 import Card from "../ui/Card.jsx";
 import ErrorMessage from "../ui/ErrorMessage.jsx";
@@ -15,7 +16,10 @@ import AddMember from "./AddMember.jsx";
 // that change them are hidden.
 export default function GroupDetails({ courseId, group, onChange }) {
   const { user } = useAuth();
-  const { run, running, error } = useAction(async (userId) => onChange(await removeMember(courseId, userId)));
+  const { run, running, error } = useAction(async (member) => {
+    onChange(await removeMember(courseId, member.id));
+    showToast(member.id === user.id ? `You left ${group.name}` : `${member.name} removed`);
+  });
   const isLeader = group.leaderId === user.id;
   const canChange = !group.hasAcknowledged;
   const list = useRef(null);
@@ -27,7 +31,7 @@ export default function GroupDetails({ courseId, group, onChange }) {
   );
 
   function handleLeave() {
-    if (window.confirm(`Leave ${group.name}?`)) run(user.id);
+    if (window.confirm(`Leave ${group.name}?`)) run(group.members.find((member) => member.id === user.id));
   }
 
   return (
@@ -65,7 +69,7 @@ export default function GroupDetails({ courseId, group, onChange }) {
               {isLeader && canChange && member.id !== user.id && (
                 <Button
                   variant="danger"
-                  onClick={() => run(member.id)}
+                  onClick={() => run(member)}
                   disabled={running}
                   aria-label={`Remove ${member.name}`}
                 >

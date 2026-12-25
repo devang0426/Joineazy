@@ -6,6 +6,7 @@ import Breadcrumbs from "../../components/ui/Breadcrumbs.jsx";
 import LoadError from "../../components/ui/LoadError.jsx";
 import SkeletonCards from "../../components/ui/SkeletonCards.jsx";
 import { useLoad } from "../../hooks/useLoad.js";
+import { showToast } from "../../utils/toast.js";
 
 // Used for both creating and editing. A new assignment has the course in its URL;
 // an existing one has its own id, and names its course.
@@ -24,6 +25,7 @@ export default function EditAssignment() {
   async function save(values) {
     await (id ? updateAssignment(id, values) : createAssignment({ ...values, courseId: course.id }));
     navigate(coursePage);
+    showToast(id ? "Changes saved" : "Assignment created");
   }
 
   const title = id ? "Edit assignment" : "New assignment";

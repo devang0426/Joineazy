@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useAction } from "../hooks/useAction.js";
 import Button from "./ui/Button.jsx";
@@ -12,6 +13,8 @@ const demoAccounts = [
 export default function DemoLogin() {
   const { login } = useAuth();
   const { run, running, error } = useAction(login);
+  // Only the button that was clicked shows the spinner.
+  const [clicked, setClicked] = useState("");
 
   return (
     <div>
@@ -22,7 +25,11 @@ export default function DemoLogin() {
             key={email}
             variant="secondary"
             disabled={running}
-            onClick={() => run({ email, password: "password123" })}
+            loading={running && clicked === email}
+            onClick={() => {
+              setClicked(email);
+              run({ email, password: "password123" });
+            }}
           >
             {label}
           </Button>

@@ -90,7 +90,7 @@ export default function AssignmentForm({ assignment, cancelTo, onSave }) {
 
         <ErrorMessage message={error} />
         <div className="flex gap-3">
-          <Button type="submit" disabled={running}>
+          <Button type="submit" loading={running}>
             {assignment ? "Save changes" : "Create assignment"}
           </Button>
           <Button as={Link} to={cancelTo} variant="secondary">
