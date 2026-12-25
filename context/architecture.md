@@ -35,33 +35,46 @@ React page -> src/api -> Express route -> middleware -> controller -> queries ->
 
 PostgreSQL is the only store. Submitted files stay in OneDrive; we keep the link.
 
-| Table               | Columns                                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `users`             | id, name, email (unique), student_id (unique, null for admin), password_hash, role, created_at                   |
-| `groups`            | id, name, created_by -> users, created_at                                                                        |
-| `group_members`     | user_id (**primary key**) -> users, group_id -> groups, joined_at                                                |
-| `assignments`       | id, title, description, due_date, onedrive_link, assigned_to (`all` / `groups`), created_by -> users, created_at |
-| `assignment_groups` | assignment_id -> assignments, group_id -> groups (composite primary key)                                         |
-| `submissions`       | assignment_id -> assignments, user_id -> users (composite primary key), confirmed_at                             |
+| Table           | Columns                                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------------------- |
+| `users`         | id, name, email (unique), student_id (unique, null for professors), password_hash, role, created_at        |
+| `courses`       | id, code (unique), title, professor_id -> users, created_at                                                |
+| `enrollments`   | course_id -> courses, student_id -> users (composite primary key), enrolled_at                             |
+| `groups`        | id, course_id, name, leader_id, created_at. (course_id, leader_id) -> enrollments                          |
+| `group_members` | course_id, user_id, group_id (**primary key on course_id, user_id**), joined_at                            |
+| `assignments`   | id, course_id -> courses, title, description, due_date, onedrive_link, type (`individual` / `group`), created_by -> users, created_at |
+| `submissions`   | id, assignment_id -> assignments, user_id -> users **or** group_id -> groups, acknowledged_by -> users, acknowledged_at |
 
 ```mermaid
 erDiagram
-  users ||--o{ groups : creates
-  users ||--o| group_members : "joins as"
+  users ||--o{ courses : teaches
+  courses ||--o{ enrollments : has
+  users ||--o{ enrollments : "enrolls in"
+  courses ||--o{ groups : has
+  enrollments ||--o{ groups : leads
   groups ||--o{ group_members : has
-  users ||--o{ assignments : posts
-  assignments ||--o{ assignment_groups : "is given to"
-  groups ||--o{ assignment_groups : receives
+  enrollments ||--o| group_members : "joins as"
+  courses ||--o{ assignments : has
   assignments ||--o{ submissions : has
-  users ||--o{ submissions : confirms
+  users ||--o{ submissions : "acknowledges (individual)"
+  groups ||--o{ submissions : "acknowledges (group)"
 ```
 
-- `group_members.user_id` as the primary key is what enforces one group per student.
-- The key on `submissions` makes a double confirmation impossible.
-- The view `expected_submissions` lists every student who should submit each
-  assignment, with their group and confirmation time. All access checks and counts
-  read from it.
-- Progress, "Completed" and "Late" are **calculated in queries, never stored**.
+- The primary key on `group_members` (course_id, user_id) allows one group per
+  student in each course.
+- `group_members` references `groups (id, course_id)` and `enrollments`, so a member
+  is always enrolled in the course of their group. A leader must be enrolled too.
+- A submission has exactly one owner: `user_id` for individual work, `group_id` for
+  group work (a `CHECK` with `num_nonnulls`). The unique keys make a double
+  acknowledgment impossible.
+- The view `expected_submissions` has one row for every enrolled student and every
+  assignment in their course, with their group, who acknowledged, when, and the
+  status. For group work it takes the group's row, so the leader's acknowledgment
+  counts for every member. All access checks and counts read from it.
+- Statuses are **calculated in the view, never stored**: `acknowledged`, `late`
+  (after the due date), `pending`, `overdue` (not acknowledged, due date passed).
+- `npm run db:setup` drops everything and creates it again. `npm run db:seed` refuses
+  to run on a database that already has users.
 
 ## API
 
@@ -101,7 +114,7 @@ All paths start with `/api`.
 1. Every protected route checks login and role on the server.
 2. The acting user comes from the token, never from the request body.
 3. All SQL values are parameters (`$1`), never joined into the string.
-4. A student can never read or confirm an assignment that was not given to them.
+4. A student can never read or acknowledge an assignment outside their courses.
 5. `password_hash` never appears in a response.
-6. Multi-table writes (group + creator, assignment + its groups) use a transaction.
+6. Multi-table writes (a group and its leader's membership, the seed) use a transaction.
 7. Secrets live in `.env` files, which are never committed.

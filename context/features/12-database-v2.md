@@ -41,8 +41,8 @@ assignments that are submitted either by each student or by a group.
 
 ## Done when
 
-- [ ] `npm run db:setup` and `npm run db:seed` run cleanly against Neon
-- [ ] Inserting a second group membership for the same student in the same course fails
-- [ ] Inserting a submission with both or neither of `user_id` and `group_id` fails
-- [ ] One group acknowledgment shows as acknowledged for every member in the view
-- [ ] `architecture.md` shows the new tables and invariants
+- [x] `npm run db:setup` and `npm run db:seed` run cleanly against Neon
+- [x] Inserting a second group membership for the same student in the same course fails
+- [x] Inserting a submission with both or neither of `user_id` and `group_id` fails
+- [x] One group acknowledgment shows as acknowledged for every member in the view
+- [x] `architecture.md` shows the new tables and invariants

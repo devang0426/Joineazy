@@ -19,7 +19,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Feature 12: database v2
+- Feature 13: courses API and professor role
 
 ## Features
 
@@ -41,7 +41,7 @@ Update this file after every meaningful implementation change.
 
 | #  | Feature                                                                      | Target | Status      |
 | -- | ---------------------------------------------------------------------------- | ------ | ----------- |
-| 12 | [Database v2](features/12-database-v2.md)                                    | 25 Dec | Not started |
+| 12 | [Database v2](features/12-database-v2.md)                                    | 25 Dec | Done        |
 | 13 | [Courses API and professor role](features/13-courses-api.md)                 | 25 Dec | Not started |
 | 14 | [Groups and acknowledgment API](features/14-groups-and-acknowledgment-api.md) | 25 Dec | Not started |
 | 15 | [Student dashboard](features/15-student-dashboard.md)                        | 25 Dec | Not started |
@@ -73,13 +73,17 @@ Update this file after every meaningful implementation change.
 
 - 20 Dec: feature 10. New look and animated landing page, approved by Devang.
 - 20 Dec: one-click demo login for student and professor, on the landing and login pages.
+- 25 Dec: Round 2 feature specs (12 to 18) written.
+- 25 Dec: feature 12. Courses, enrollments, groups with leaders per course,
+  individual and group assignments, and one submissions table. Seeded and checked on
+  the `round2` Neon branch; the live Round 1 site still uses the main branch.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.
 
 ## In Progress
 
-- None. Round 2 starts with feature 12.
+- None.
 
 ## Needed From Devang
 
@@ -133,3 +137,6 @@ Update this file after every meaningful implementation change.
 - Windows 10, Node 22, no PostgreSQL installed locally.
 - Start the app: `npm run dev` in `backend/` (port 5000) and in `frontend/` (port 5173).
 - Demo logins are in `backend/src/db/seed.js`.
+- Round 2 data is on the Neon branch `round2`. In `backend/.env` it is `DB_URL`, while
+  the app reads `DATABASE_URL` (still the main branch). The router's DNS
+  (192.168.29.1) could not find Neon hosts on 25 Dec; public DNS could.
