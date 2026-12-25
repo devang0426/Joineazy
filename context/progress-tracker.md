@@ -2,7 +2,9 @@
 
 Update this file after every meaningful implementation change.
 
-**Deadline: Tuesday, 22 December 2026, 10:00 PM**
+**Round 1 deadline: Tuesday, 22 December 2026, 10:00 PM (submitted)**
+
+**Round 2 deadline: Saturday, 26 December 2026, 11:30 AM**
 
 ## Links
 
@@ -12,12 +14,12 @@ Update this file after every meaningful implementation change.
 
 ## Current Phase
 
-- The app is built, deployed and documented, with the new look and motion. Left: the
-  demo video, PDF and form.
+- Round 1 is built, deployed and submitted. Round 2 (Task 2) adds courses, groups
+  with leaders, individual and group assignments, and both dashboards.
 
 ## Current Goal
 
-- Record the demo video and submit the PDF through the Google Form
+- Feature 12: database v2
 
 ## Features
 
@@ -34,6 +36,18 @@ Update this file after every meaningful implementation change.
 | 09 | [Deploy and document](features/09-deploy-and-document.md)   | 22 Dec | In progress |
 | 10 | [New look](features/10-new-look.md)                         | 21 Dec | Done        |
 | 11 | [Motion inside the app](features/11-in-app-motion.md)       | 21 Dec | Done        |
+
+### Round 2
+
+| #  | Feature                                                                      | Target | Status      |
+| -- | ---------------------------------------------------------------------------- | ------ | ----------- |
+| 12 | [Database v2](features/12-database-v2.md)                                    | 25 Dec | Not started |
+| 13 | [Courses API and professor role](features/13-courses-api.md)                 | 25 Dec | Not started |
+| 14 | [Groups and acknowledgment API](features/14-groups-and-acknowledgment-api.md) | 25 Dec | Not started |
+| 15 | [Student dashboard](features/15-student-dashboard.md)                        | 25 Dec | Not started |
+| 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Not started |
+| 17 | [Feedback and polish](features/17-feedback-and-polish.md)                    | 26 Dec | Not started |
+| 18 | [Round 2 deploy and document](features/18-round2-deploy-and-document.md)     | 26 Dec | Not started |
 
 ## Completed
 
@@ -65,7 +79,7 @@ Update this file after every meaningful implementation change.
 
 ## In Progress
 
-- Feature 09: demo video, PDF and Google Form (Devang)
+- None. Round 2 starts with feature 12.
 
 ## Needed From Devang
 
@@ -74,7 +88,8 @@ Update this file after every meaningful implementation change.
 - [x] Vercel projects for the frontend and backend
 - [x] Vercel environment variables. Backend: `DATABASE_URL`, `JWT_SECRET`,
   `CLIENT_URL`. Frontend: `VITE_API_URL`, the backend address without `/api`
-- [ ] Demo video, submission PDF and Google Form, on 22 Dec
+- [x] Round 1 demo video, submission PDF and Google Form
+- [ ] Round 2 demo video, `FullName-Round2.pdf` and Google Form, by 26 Dec 11:30 AM
 
 ## Open Questions
 
@@ -99,6 +114,17 @@ Update this file after every meaningful implementation change.
 - **Token in `localStorage`, not a cookie.** Frontend and backend are on different
   `vercel.app` domains, where browsers may block cookies. The trade-off is exposure
   to XSS, so we never render raw HTML.
+- **Round 2 stays in the same repository on `main`**, so the commit history shows the
+  prototype growing. 25 Dec.
+- **Courses and enrollments are seeded**, with no screen to create them. Task 2 does
+  not ask for one. 25 Dec.
+- **One step: acknowledge.** A student submits on OneDrive, then acknowledges in the
+  app. Statuses (acknowledged, late, pending, overdue) are calculated, not stored.
+  25 Dec.
+- **Group work is acknowledged once, by the leader,** as one row for the group. The
+  `expected_submissions` view gives that time to every member. 25 Dec.
+- **Every assignment goes to the whole course.** The type (individual or group)
+  replaces choosing groups. 25 Dec.
 - **Neon for PostgreSQL.** Nothing to install locally, and the deployed API can use
   the same service.
 
