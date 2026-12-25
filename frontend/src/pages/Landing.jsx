@@ -82,7 +82,9 @@ export default function Landing() {
           </div>
 
           <div className="md:col-start-1 md:row-start-1">
-            <section data-formation="group" className="flex min-h-[48svh] flex-col justify-center gap-5 pt-4 md:min-h-svh md:gap-6 md:pt-0">
+            {/* The header floats over the page on wide screens; the top padding keeps the
+                headline below it when the window is too short to centre everything. */}
+            <section data-formation="group" className="flex min-h-[48svh] flex-col justify-center gap-5 pt-4 md:min-h-svh md:gap-6 md:pt-28 md:pb-12">
               <h1 className="text-[clamp(3.25rem,7.2vw,6.75rem)] leading-[0.92] font-extrabold tracking-[-0.03em]">
                 Group work, all in one piece
               </h1>
