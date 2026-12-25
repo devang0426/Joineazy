@@ -32,7 +32,7 @@ everything for the submission PDF.
 
 ## Done when
 
-- [ ] The live site runs the full student and professor flow at phone and desktop size
-- [ ] Every screenshot in the README loads on GitHub
+- [x] The live site runs the full student and professor flow at phone and desktop size
+- [x] Every screenshot in the README loads on GitHub
 - [ ] Setup steps work from a fresh clone
 - [x] `progress-tracker.md` is up to date

@@ -104,15 +104,17 @@ Update this file after every meaningful implementation change.
   reduced motion.
 - 25 Dec: feature 18, code part. README rewritten for Round 2 with screenshots, a GIF
   of a leader acknowledging, a component diagram, the new schema and the UI/UX
-  choices. `round2` reset and reseeded, pushed to GitHub.
+  choices. `round2` reset and reseeded, pushed to GitHub. The live API now uses
+  `round2`; both roles checked on the live site in headless Chrome at desktop and
+  phone width, with no console errors or sideways scrolling.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.
 
 ## In Progress
 
-- Feature 18: the backend Vercel project's `DATABASE_URL` must point at the `round2`
-  branch, then redeploy and check both demo logins on the live site.
+- Feature 18: only Devang's items are left (video, PDF, form). Setup from a fresh
+  clone has not been tried.
 
 ## Needed From Devang
 
@@ -122,7 +124,7 @@ Update this file after every meaningful implementation change.
 - [x] Vercel environment variables. Backend: `DATABASE_URL`, `JWT_SECRET`,
   `CLIENT_URL`. Frontend: `VITE_API_URL`, the backend address without `/api`
 - [x] Round 1 demo video, submission PDF and Google Form
-- [ ] Backend Vercel `DATABASE_URL` set to the `round2` branch, then redeploy
+- [x] Backend Vercel `DATABASE_URL` set to the `round2` branch, then redeploy
 - [ ] Round 2 demo video, `FullName-Round2.pdf` and Google Form, by 26 Dec 11:30 AM
 
 ## Open Questions
@@ -168,5 +170,5 @@ Update this file after every meaningful implementation change.
 - Start the app: `npm run dev` in `backend/` (port 5000) and in `frontend/` (port 5173).
 - Demo logins are in `backend/src/db/seed.js`.
 - Round 2 data is on the Neon branch `round2`. In `backend/.env` it is `DB_URL`, while
-  the app reads `DATABASE_URL` (still the main branch). The router's DNS
+  the app reads `DATABASE_URL` (still the main branch locally; Vercel uses `round2`). The router's DNS
   (192.168.29.1) could not find Neon hosts on 25 Dec; public DNS could.
