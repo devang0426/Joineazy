@@ -35,4 +35,4 @@ everything for the submission PDF.
 - [ ] The live site runs the full student and professor flow at phone and desktop size
 - [ ] Every screenshot in the README loads on GitHub
 - [ ] Setup steps work from a fresh clone
-- [ ] `progress-tracker.md` is up to date
+- [x] `progress-tracker.md` is up to date

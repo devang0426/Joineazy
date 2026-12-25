@@ -17,7 +17,7 @@ const steps = [
   {
     formation: "members",
     title: "Form your group",
-    text: "Start a group and add classmates by email or student ID. Everyone shows up on one shared page.",
+    text: "Open a course, start a group and add classmates by email or student ID. Whoever starts it leads it.",
   },
   {
     formation: "uploadArrow",
@@ -26,8 +26,8 @@ const steps = [
   },
   {
     formation: "tick",
-    title: "Confirm it, then confirm again",
-    text: "Tell the app you have submitted, then confirm once more. Nobody marks work as done by accident.",
+    title: "Acknowledge it",
+    text: "Acknowledge your own work, or for group work let your leader do it once for everyone. A second step means nobody does it by accident.",
   },
   {
     formation: "chart",
@@ -87,7 +87,7 @@ export default function Landing() {
                 Group work, all in one piece
               </h1>
               <p className="max-w-md text-xl leading-snug md:text-2xl">
-                Form a group, hand in on OneDrive, and confirm it here. Everyone can see who has submitted.
+                Form a group, hand in on OneDrive, and acknowledge it here. Everyone can see who is done.
               </p>
               <Button as={Link} to="/register" variant="bright" className="self-start px-6 py-3 text-lg">
                 Create a student account

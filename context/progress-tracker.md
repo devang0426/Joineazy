@@ -47,7 +47,7 @@ Update this file after every meaningful implementation change.
 | 15 | [Student dashboard](features/15-student-dashboard.md)                        | 25 Dec | Done        |
 | 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Done        |
 | 17 | [Feedback and polish](features/17-feedback-and-polish.md)                    | 25 Dec | Done        |
-| 18 | [Round 2 deploy and document](features/18-round2-deploy-and-document.md)     | 26 Dec | Not started |
+| 18 | [Round 2 deploy and document](features/18-round2-deploy-and-document.md)     | 26 Dec | In progress |
 
 ## Completed
 
@@ -102,13 +102,17 @@ Update this file after every meaningful implementation change.
   spinners, a shake on a wrong password, a short welcome, toasts, and an animated
   check when acknowledging. Checked in headless Chrome, keyboard only and with
   reduced motion.
+- 25 Dec: feature 18, code part. README rewritten for Round 2 with screenshots, a GIF
+  of a leader acknowledging, a component diagram, the new schema and the UI/UX
+  choices. `round2` reset and reseeded, pushed to GitHub.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.
 
 ## In Progress
 
-- None.
+- Feature 18: the backend Vercel project's `DATABASE_URL` must point at the `round2`
+  branch, then redeploy and check both demo logins on the live site.
 
 ## Needed From Devang
 
@@ -118,6 +122,7 @@ Update this file after every meaningful implementation change.
 - [x] Vercel environment variables. Backend: `DATABASE_URL`, `JWT_SECRET`,
   `CLIENT_URL`. Frontend: `VITE_API_URL`, the backend address without `/api`
 - [x] Round 1 demo video, submission PDF and Google Form
+- [ ] Backend Vercel `DATABASE_URL` set to the `round2` branch, then redeploy
 - [ ] Round 2 demo video, `FullName-Round2.pdf` and Google Form, by 26 Dec 11:30 AM
 
 ## Open Questions
