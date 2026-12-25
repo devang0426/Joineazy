@@ -5,9 +5,9 @@ import Card from "../ui/Card.jsx";
 import ErrorMessage from "../ui/ErrorMessage.jsx";
 import Input from "../ui/Input.jsx";
 
-export default function AddMember({ onAdded }) {
+export default function AddMember({ courseId, onAdded }) {
   const { run, running, error } = useAction(async (form) => {
-    onAdded(await addMember(new FormData(form).get("emailOrId")));
+    onAdded(await addMember(courseId, new FormData(form).get("emailOrId")));
     form.reset();
   });
 
@@ -19,7 +19,7 @@ export default function AddMember({ onAdded }) {
   return (
     <Card>
       <h2 className="text-xl font-bold">Add a member</h2>
-      <p className="mb-4 text-sm text-muted">They need a student account and must not be in another group.</p>
+      <p className="mb-4 text-sm text-muted">They must be enrolled in this course and not in another group here.</p>
       <form onSubmit={handleSubmit} className="max-w-md space-y-4">
         <Input label="Email or student ID" name="emailOrId" autoComplete="off" required />
         <ErrorMessage message={error} />

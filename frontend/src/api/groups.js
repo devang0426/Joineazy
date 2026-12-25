@@ -1,7 +1,11 @@
 import { request } from "./client.js";
 
-export const listGroups = () => request("/groups");
-export const getMyGroup = () => request("/groups/me");
-export const createGroup = (name) => request("/groups", { method: "POST", body: { name } });
-export const addMember = (emailOrId) => request("/groups/me/members", { method: "POST", body: { emailOrId } });
-export const removeMember = (userId) => request(`/groups/me/members/${userId}`, { method: "DELETE" });
+// Every group belongs to a course, so each call names one.
+export const listGroups = (courseId) => request(`/courses/${courseId}/groups`);
+export const getMyGroup = (courseId) => request(`/courses/${courseId}/group`);
+export const createGroup = (courseId, name) =>
+  request(`/courses/${courseId}/groups`, { method: "POST", body: { name } });
+export const addMember = (courseId, emailOrId) =>
+  request(`/courses/${courseId}/group/members`, { method: "POST", body: { emailOrId } });
+export const removeMember = (courseId, userId) =>
+  request(`/courses/${courseId}/group/members/${userId}`, { method: "DELETE" });

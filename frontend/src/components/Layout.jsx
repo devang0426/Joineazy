@@ -4,10 +4,7 @@ import Logo from "./Logo.jsx";
 import Button from "./ui/Button.jsx";
 
 const links = {
-  student: [
-    { to: "/assignments", label: "Assignments" },
-    { to: "/group", label: "My group" },
-  ],
+  student: [{ to: "/courses", label: "Courses" }],
   professor: [
     { to: "/admin/assignments", label: "Assignments" },
     { to: "/admin/analytics", label: "Analytics" },

@@ -1,4 +1,5 @@
 import gsap from "gsap";
+import { Crown, Lock } from "lucide-react";
 import { useRef } from "react";
 import { removeMember } from "../../api/groups.js";
 import { useAuth } from "../../context/AuthContext.jsx";
@@ -7,12 +8,16 @@ import { useAnimateAdded } from "../../hooks/useAnimateAdded.js";
 import Button from "../ui/Button.jsx";
 import Card from "../ui/Card.jsx";
 import ErrorMessage from "../ui/ErrorMessage.jsx";
+import Tag from "../ui/Tag.jsx";
 import AddMember from "./AddMember.jsx";
 
-export default function GroupDetails({ group, onChange }) {
+// Once a group has acknowledged something its members are fixed, so the buttons
+// that change them are hidden.
+export default function GroupDetails({ courseId, group, onChange }) {
   const { user } = useAuth();
-  const { run, running, error } = useAction(async (userId) => onChange(await removeMember(userId)));
-  const isCreator = group.createdBy === user.id;
+  const { run, running, error } = useAction(async (userId) => onChange(await removeMember(courseId, userId)));
+  const isLeader = group.leaderId === user.id;
+  const canChange = !group.hasAcknowledged;
   const list = useRef(null);
 
   useAnimateAdded(
@@ -29,12 +34,19 @@ export default function GroupDetails({ group, onChange }) {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-4xl leading-tight font-extrabold tracking-tight break-words">{group.name}</h1>
-        {!isCreator && (
+        {!isLeader && canChange && (
           <Button variant="danger" onClick={handleLeave} disabled={running}>
             Leave group
           </Button>
         )}
       </div>
+
+      {!canChange && (
+        <p className="flex items-start gap-2 text-muted">
+          <Lock className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+          Members are fixed now that your group has acknowledged an assignment.
+        </p>
+      )}
 
       <Card>
         <h2 className="mb-2 text-xl font-bold">Members ({group.members.length})</h2>
@@ -42,15 +54,15 @@ export default function GroupDetails({ group, onChange }) {
           {group.members.map((member) => (
             <li key={member.id} data-key={member.id} className="flex items-center justify-between gap-4 py-3">
               <div className="min-w-0">
-                <p className="font-medium break-words">
+                <p className="flex flex-wrap items-center gap-2 font-medium break-words">
                   {member.name}
-                  {member.id === group.createdBy && <span className="text-sm text-muted"> (creator)</span>}
+                  {member.id === group.leaderId && <Tag icon={Crown}>Leader</Tag>}
                 </p>
                 <p className="truncate text-sm text-muted">
                   {member.studentId} · {member.email}
                 </p>
               </div>
-              {isCreator && member.id !== user.id && (
+              {isLeader && canChange && member.id !== user.id && (
                 <Button
                   variant="danger"
                   onClick={() => run(member.id)}
@@ -66,7 +78,7 @@ export default function GroupDetails({ group, onChange }) {
         <ErrorMessage message={error} />
       </Card>
 
-      {isCreator && <AddMember onAdded={onChange} />}
+      {isLeader && canChange && <AddMember courseId={courseId} onAdded={onChange} />}
     </div>
   );
 }

@@ -36,9 +36,9 @@ do for each assignment.
 
 ## Done when
 
-- [ ] Asha (leader) acknowledges a group assignment; Rohan (member) sees it after a
+- [x] Asha (leader) acknowledges a group assignment; Rohan (member) sees it after a
   refresh
-- [ ] Rohan sees no acknowledge button on that assignment
-- [ ] The course grid is 1/2/3 columns at phone, tablet and desktop width
-- [ ] Old URLs (`/assignments`, `/group`) redirect to `/courses`
-- [ ] `ui-context.md` describes the new pages
+- [x] Rohan sees no acknowledge button on that assignment
+- [x] The course grid is 1/2/3 columns at phone, tablet and desktop width
+- [x] Old URLs (`/assignments`, `/group`) redirect to `/courses`
+- [x] `ui-context.md` describes the new pages

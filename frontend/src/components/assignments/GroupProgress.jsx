@@ -8,19 +8,20 @@ import Badge from "../ui/Badge.jsx";
 const blockColors = ["bg-tomato", "bg-sky", "bg-pink", "bg-marigold"];
 const GAP = 6;
 
-// One block per member. A block fills in when that member confirms.
+// One block per member. A block fills in when that member has acknowledged, or when
+// the leader has acknowledged group work for everyone.
 export default function GroupProgress({ members }) {
   const container = useRef(null);
-  const confirmedIds = members.filter((member) => member.confirmedAt).map((member) => member.id);
-  const complete = members.length > 0 && confirmedIds.length === members.length;
+  const acknowledgedIds = members.filter((member) => member.acknowledgedAt).map((member) => member.id);
+  const complete = members.length > 0 && acknowledgedIds.length === members.length;
   const wasComplete = useRef(complete);
 
-  // A member who just confirmed drops their block into place.
-  useAnimateAdded(container, confirmedIds, (blocks) =>
+  // A member who just acknowledged drops their block into place.
+  useAnimateAdded(container, acknowledgedIds, (blocks) =>
     gsap.from(blocks, { scale: 0, rotation: -90, duration: 0.5, ease: "back.out(2)" })
   );
 
-  // When the last member confirms, the blocks close up into one piece and jump once.
+  // When the last member is done, the blocks close up into one piece and jump once.
   useGSAP(
     () => {
       if (complete && !wasComplete.current && !prefersLessMotion) {
@@ -41,12 +42,12 @@ export default function GroupProgress({ members }) {
       <div className="flex justify-between gap-4 font-medium">
         <span>Group progress</span>
         <span className="text-muted">
-          {confirmedIds.length} of {members.length}
+          {acknowledgedIds.length} of {members.length}
         </span>
       </div>
       <div
         role="img"
-        aria-label={`${confirmedIds.length} of ${members.length} members confirmed`}
+        aria-label={`${acknowledgedIds.length} of ${members.length} members acknowledged`}
         className="flex flex-wrap items-center"
         style={{ gap: complete ? 0 : GAP }}
       >
@@ -56,14 +57,14 @@ export default function GroupProgress({ members }) {
             data-key={member.id}
             title={member.name}
             className={`member-block h-7 w-7 ${
-              member.confirmedAt ? blockColors[i % blockColors.length] : "border-2 border-line"
+              member.acknowledgedAt ? blockColors[i % blockColors.length] : "border-2 border-line"
             }`}
           />
         ))}
       </div>
       {complete && (
         <span className="completed inline-block">
-          <Badge status="Completed" />
+          <Badge status="completed" />
         </span>
       )}
     </div>

@@ -1,15 +1,23 @@
-const statusColors = {
-  Pending: "bg-info-soft text-info",
-  Overdue: "bg-error-soft text-error",
-  Submitted: "bg-success-soft text-success",
-  Late: "bg-warning-soft text-warning",
-  Completed: "bg-success-soft text-success",
+import { CircleAlert, CircleCheck, CircleCheckBig, Clock, Hourglass } from "lucide-react";
+
+// The statuses come from the API. Each one has its own word, colour and icon.
+const statuses = {
+  acknowledged: { label: "Acknowledged", icon: CircleCheck, color: "bg-success-soft text-success" },
+  late: { label: "Late", icon: Clock, color: "bg-warning-soft text-warning" },
+  pending: { label: "Pending", icon: Hourglass, color: "bg-info-soft text-info" },
+  overdue: { label: "Overdue", icon: CircleAlert, color: "bg-error-soft text-error" },
+  completed: { label: "Completed", icon: CircleCheckBig, color: "bg-success-soft text-success" },
 };
 
 export default function Badge({ status }) {
+  const { label, icon: Icon, color } = statuses[status];
+
   return (
-    <span className={`inline-block rounded-sm px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap ${statusColors[status]}`}>
-      {status}
+    <span
+      className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-0.5 text-sm font-semibold whitespace-nowrap ${color}`}
+    >
+      <Icon className="h-4 w-4" aria-hidden="true" />
+      {label}
     </span>
   );
 }

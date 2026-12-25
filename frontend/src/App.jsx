@@ -10,10 +10,11 @@ import Landing from "./pages/Landing.jsx";
 import Login from "./pages/auth/Login.jsx";
 import Register from "./pages/auth/Register.jsx";
 import AssignmentDetails from "./pages/student/AssignmentDetails.jsx";
-import Assignments from "./pages/student/Assignments.jsx";
+import CourseDetails from "./pages/student/CourseDetails.jsx";
+import Courses from "./pages/student/Courses.jsx";
 import MyGroup from "./pages/student/MyGroup.jsx";
 
-const homePages = { student: "/assignments", professor: "/admin/assignments" };
+const homePages = { student: "/courses", professor: "/admin/assignments" };
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -30,9 +31,13 @@ export default function App() {
 
       <Route element={<ProtectedRoute role="student" />}>
         <Route element={<Layout />}>
-          <Route path="/assignments" element={<Assignments />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:id" element={<CourseDetails />} />
+          <Route path="/courses/:id/group" element={<MyGroup />} />
           <Route path="/assignments/:id" element={<AssignmentDetails />} />
-          <Route path="/group" element={<MyGroup />} />
+          {/* Addresses from Round 1, before courses existed */}
+          <Route path="/assignments" element={<Navigate to="/courses" replace />} />
+          <Route path="/group" element={<Navigate to="/courses" replace />} />
         </Route>
       </Route>
 

@@ -5,8 +5,8 @@ import Card from "../ui/Card.jsx";
 import ErrorMessage from "../ui/ErrorMessage.jsx";
 import Input from "../ui/Input.jsx";
 
-export default function CreateGroup({ onCreated }) {
-  const { run, running, error } = useAction(async (name) => onCreated(await createGroup(name)));
+export default function CreateGroup({ course, onCreated }) {
+  const { run, running, error } = useAction(async (name) => onCreated(await createGroup(course.id, name)));
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -17,7 +17,8 @@ export default function CreateGroup({ onCreated }) {
     <>
       <h1 className="mb-2 text-4xl leading-tight font-extrabold tracking-tight">My group</h1>
       <p className="mb-6 text-muted">
-        You are not in a group yet. Create one, or ask a classmate to add you to theirs.
+        You are not in a group in {course.code} yet. Create one and you become its leader, or ask a classmate to
+        add you to theirs.
       </p>
       <Card className="max-w-md">
         <form onSubmit={handleSubmit} className="space-y-4">

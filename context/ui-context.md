@@ -35,15 +35,20 @@ Tailwind turns `--color-accent` into `bg-accent`, `text-accent`, `border-accent`
 
 ## Status Badges
 
-| Status    | Meaning                                  | Colour  |
-| --------- | ---------------------------------------- | ------- |
-| Pending   | Not confirmed, still before the due date | Info    |
-| Overdue   | Not confirmed, due date has passed       | Error   |
-| Submitted | Confirmed on time                        | Success |
-| Late      | Confirmed after the due date             | Warning |
-| Completed | Every member of the group has confirmed  | Success |
+The API sends the status. `Badge` turns it into a word, a colour and an icon.
 
-A badge always shows its word. Colour is never the only signal.
+| Status       | Meaning                                         | Colour  | Icon           |
+| ------------ | ----------------------------------------------- | ------- | -------------- |
+| Pending      | Not acknowledged, still before the due date     | Info    | Hourglass      |
+| Overdue      | Not acknowledged, due date has passed           | Error   | CircleAlert    |
+| Acknowledged | Acknowledged on time                            | Success | CircleCheck    |
+| Late         | Acknowledged after the due date                 | Warning | Clock          |
+| Completed    | Every member of the group is done               | Success | CircleCheckBig |
+
+A badge always shows its word and icon. Colour is never the only signal.
+
+`Tag` is the quiet label for facts that are not a status: Individual, Group, Leader,
+"2 to do".
 
 ## Typography
 
@@ -65,7 +70,9 @@ learning platform.
 ## Components
 
 No UI library. Basic components live in `components/ui/`:
-Button, Input, Card, Badge, Modal, ProgressBar, ErrorMessage, ButtonGroup.
+Button, Input, Card, Badge, Tag, Modal, ProgressBar, ErrorMessage, ButtonGroup,
+Breadcrumbs, LoadError (message with Try again and Back to home) and SkeletonCards
+(placeholder cards while a page loads).
 
 `components/blocks/BlockStage` draws the nine blocks. Give it a formation name from
 `formations.js` and it moves them there.
@@ -80,8 +87,8 @@ Built with GSAP.
 - Check `prefersLessMotion` from `utils/motion.js` and skip the movement when it is true.
 - To animate only what was just added, use `useAnimateAdded` from `hooks/` and give
   each item a `data-key`.
-- Group progress is one block per member. Blocks fill when a member confirms and close
-  up into one piece when the whole group is done.
+- Group progress is one block per member. Blocks fill when a member acknowledges (or
+  the leader does, for group work) and close up into one piece when the group is done.
 - `ProgressBar` grows to its value with GSAP; its width is not an inline style.
 
 ## Layout Patterns
@@ -92,9 +99,21 @@ Built with GSAP.
 - **Header:** chalkboard green, with the current page marked in marigold. On phones the
   links move to a second row and the user's name is hidden.
 - **Page:** centred column, `max-w-5xl`, with a title and at most one main action.
-- **Assignment list:** cards, one column on phones and two from `md:`.
+- **Student courses (`/courses`):** a grid of course cards, one column on phones, two
+  from `md:`, three from `lg:`. The whole card is a link.
+- **Course page (`/courses/:id`):** breadcrumbs, course code, title and professor, a
+  "My group" button, then assignment cards (one column, two from `md:`).
+- **My group (`/courses/:id/group`):** the group in that course, with a Leader tag.
+  Once the group has acknowledged anything, a lock note replaces the buttons.
+- **Assignment page:** breadcrumbs, title and status, type and due date, the
+  description, then the acknowledgment panel: a button for individual work and for the
+  group leader, "Waiting for <leader>" for members, "Join or create a group" for
+  students without one, and who acknowledged once it is done. The group card below
+  shows progress blocks and each member's status.
+- **Loading and errors:** skeleton cards while loading; a card with Try again and Back
+  to home when loading fails.
 - **Forms:** one column, label above the input, error text below it.
-- **Modals:** only for the submission confirmation.
+- **Modals:** only for the acknowledgment confirmation.
 
 ## Interaction
 
