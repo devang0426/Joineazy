@@ -5,6 +5,7 @@ import { errorHandler, notFound } from "./middleware/errorHandler.js";
 import { analyticsRoutes } from "./routes/analytics.routes.js";
 import { assignmentRoutes } from "./routes/assignments.routes.js";
 import { authRoutes } from "./routes/auth.routes.js";
+import { courseRoutes } from "./routes/courses.routes.js";
 import { groupRoutes } from "./routes/groups.routes.js";
 
 const app = express();
@@ -19,6 +20,7 @@ app.get("/api/health", async (req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
+app.use("/api/courses", courseRoutes);
 app.use("/api/groups", groupRoutes);
 app.use("/api/assignments", assignmentRoutes);
 app.use("/api/analytics", analyticsRoutes);

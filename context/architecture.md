@@ -80,24 +80,25 @@ erDiagram
 
 All paths start with `/api`.
 
-| Method | Path                           | Who     | Purpose                                  |
-| ------ | ------------------------------ | ------- | ---------------------------------------- |
-| GET    | `/health`                      | Public  | Check the API and database are up        |
-| POST   | `/auth/register`               | Public  | Create a student account                 |
-| POST   | `/auth/login`                  | Public  | Get a token                              |
-| GET    | `/auth/me`                     | Any     | Current user                             |
-| POST   | `/groups`                      | Student | Create a group                           |
-| GET    | `/groups/me`                   | Student | My group and its members                 |
-| POST   | `/groups/me/members`           | Student | Add a member by email or student ID      |
-| DELETE | `/groups/me/members/:userId`   | Student | Remove a member, or leave                |
-| GET    | `/groups`                      | Admin   | All groups, for the assign picker        |
-| GET    | `/assignments`                 | Any     | Student: mine, with progress. Admin: all |
-| GET    | `/assignments/:id`             | Any     | One assignment                           |
-| POST   | `/assignments`                 | Admin   | Create                                   |
-| PUT    | `/assignments/:id`             | Admin   | Edit                                     |
-| POST   | `/assignments/:id/submission`  | Student | Confirm my submission                    |
-| GET    | `/assignments/:id/submissions` | Admin   | Confirmations by group and student       |
-| GET    | `/analytics`                   | Admin   | Summary counts and completion rates      |
+| Method | Path                           | Who       | Purpose                                                      |
+| ------ | ------------------------------ | --------- | ------------------------------------------------------------ |
+| GET    | `/health`                      | Public    | Check the API and database are up                            |
+| POST   | `/auth/register`               | Public    | Create a student account                                     |
+| POST   | `/auth/login`                  | Public    | Get a token                                                  |
+| GET    | `/auth/me`                     | Any       | Current user                                                 |
+| GET    | `/courses`                     | Any       | Student: enrolled courses. Professor: courses taught, counts |
+| GET    | `/courses/:id`                 | Any       | Course with assignments; professors also get its students    |
+| POST   | `/groups`                      | Student   | Create a group (changes in feature 14)                       |
+| GET    | `/groups/me`                   | Student   | My group and its members (changes in feature 14)             |
+| POST   | `/groups/me/members`           | Student   | Add a member (changes in feature 14)                         |
+| DELETE | `/groups/me/members/:userId`   | Student   | Remove a member, or leave (changes in feature 14)            |
+| GET    | `/groups`                      | Professor | All groups (changes in feature 14)                           |
+| GET    | `/assignments/:id`             | Any       | One assignment in my courses, with my status if a student    |
+| POST   | `/assignments`                 | Professor | Create, in a course I teach                                  |
+| PUT    | `/assignments/:id`             | Professor | Edit; course fixed, type locked once acknowledged            |
+| POST   | `/assignments/:id/submission`  | Student   | Acknowledge (replaced in feature 14)                         |
+| GET    | `/assignments/:id/submissions` | Professor | Acknowledgments by group and student (changes in feature 14) |
+| GET    | `/analytics`                   | Professor | Summary counts (changes in feature 16)                       |
 
 "Any" means any logged-in user.
 
@@ -105,9 +106,11 @@ All paths start with `/api`.
 
 - Login returns a JWT holding the user's id and role, valid for 7 days.
 - The frontend keeps it in `localStorage` and sends `Authorization: Bearer <token>`.
-- `requireAuth` verifies the token. `requireRole("admin")` guards by role.
+- `requireAuth` verifies the token. `requireRole("professor")` guards by role.
 - Registration always creates a `student`; a role in the request is ignored.
 - Hiding a page in React is for convenience. The backend makes the real decision.
+- A course or assignment outside your courses returns `404`, so nobody can tell it
+  exists. Adding an assignment to someone else's course returns `403`.
 
 ## Invariants
 

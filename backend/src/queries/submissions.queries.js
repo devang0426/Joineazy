@@ -1,30 +1,19 @@
 import { pool } from "../db/pool.js";
 
-// The assignments given to this student ($1). "members" is the student's whole
-// group, with each person's confirmation time.
-const selectForStudent = `
-  SELECT a.id, a.title, a.description, a.due_date AS "dueDate",
-         a.onedrive_link AS "onedriveLink", mine.confirmed_at AS "confirmedAt",
-         (
-           SELECT COALESCE(
-             json_agg(json_build_object('id', u.id, 'name', u.name, 'confirmedAt', es.confirmed_at) ORDER BY u.name),
-             '[]'
-           )
-           FROM expected_submissions es
-           JOIN users u ON u.id = es.user_id
-           WHERE es.assignment_id = a.id AND es.group_id = mine.group_id
-         ) AS members
-  FROM expected_submissions mine
-  JOIN assignments a ON a.id = mine.assignment_id
-  WHERE mine.user_id = $1`;
-
-export async function listAssignmentsForStudent(userId) {
-  const { rows } = await pool.query(`${selectForStudent} ORDER BY a.due_date, a.id`, [userId]);
-  return rows;
-}
-
+// Returns the assignment only if it is in one of this student's courses, with
+// the student's own status.
 export async function findAssignmentForStudent(assignmentId, userId) {
-  const { rows } = await pool.query(`${selectForStudent} AND a.id = $2`, [userId, assignmentId]);
+  const { rows } = await pool.query(
+    `SELECT a.id, a.course_id AS "courseId", c.code AS "courseCode", c.title AS "courseTitle",
+            a.title, a.description, a.due_date AS "dueDate",
+            a.onedrive_link AS "onedriveLink", a.type,
+            es.status, es.acknowledged_at AS "acknowledgedAt"
+     FROM expected_submissions es
+     JOIN assignments a ON a.id = es.assignment_id
+     JOIN courses c ON c.id = a.course_id
+     WHERE es.assignment_id = $1 AND es.user_id = $2`,
+    [assignmentId, userId]
+  );
   return rows[0];
 }
 

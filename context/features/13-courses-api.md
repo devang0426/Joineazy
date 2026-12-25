@@ -43,8 +43,8 @@ Worked out in one place and returned by the API, never stored:
 
 ## Done when
 
-- [ ] Both roles get the right course list with correct counts, checked with real
+- [x] Both roles get the right course list with correct counts, checked with real
   requests
-- [ ] The `404` and `403` cases above are checked
-- [ ] Login returns `role: "professor"` for the professor
-- [ ] `architecture.md` lists the new endpoints
+- [x] The `404` and `403` cases above are checked
+- [x] Login returns `role: "professor"` for the professor
+- [x] `architecture.md` lists the new endpoints

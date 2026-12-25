@@ -8,7 +8,7 @@ const links = {
     { to: "/assignments", label: "Assignments" },
     { to: "/group", label: "My group" },
   ],
-  admin: [
+  professor: [
     { to: "/admin/assignments", label: "Assignments" },
     { to: "/admin/analytics", label: "Analytics" },
   ],

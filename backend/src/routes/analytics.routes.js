@@ -4,4 +4,4 @@ import { requireAuth, requireRole } from "../middleware/auth.js";
 
 export const analyticsRoutes = Router();
 
-analyticsRoutes.get("/", requireAuth, requireRole("admin"), getAnalytics);
+analyticsRoutes.get("/", requireAuth, requireRole("professor"), getAnalytics);

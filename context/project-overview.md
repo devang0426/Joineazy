@@ -23,7 +23,7 @@ Built for the Joineazy Full Stack Intern assignment (Task 1).
 | Role    | In the UI | How the account is created                      |
 | ------- | --------- | ----------------------------------------------- |
 | student | Student   | Registers in the app                            |
-| admin   | Professor | Created by the seed script, never by signing up |
+| professor | Professor | Created by the seed script, never by signing up |
 
 ## Core User Flow
 

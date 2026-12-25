@@ -20,7 +20,7 @@ export const groupRoutes = Router();
 
 groupRoutes.use(requireAuth);
 
-groupRoutes.get("/", requireRole("admin"), listGroups);
+groupRoutes.get("/", requireRole("professor"), listGroups);
 groupRoutes.post("/", requireRole("student"), validate(groupSchema), createGroup);
 groupRoutes.get("/me", requireRole("student"), getMyGroup);
 groupRoutes.post("/me/members", requireRole("student"), validate(memberSchema), addMember);

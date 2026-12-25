@@ -6,7 +6,7 @@ import ErrorMessage from "./ui/ErrorMessage.jsx";
 // Public demo accounts, created by the backend's seed script.
 const demoAccounts = [
   { label: "Demo student", email: "neha@joineazy.test" },
-  { label: "Demo admin", email: "professor@joineazy.test" },
+  { label: "Demo professor", email: "professor@joineazy.test" },
 ];
 
 export default function DemoLogin() {

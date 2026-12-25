@@ -19,7 +19,7 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- Feature 13: courses API and professor role
+- Feature 14: groups per course and acknowledgment API
 
 ## Features
 
@@ -42,7 +42,7 @@ Update this file after every meaningful implementation change.
 | #  | Feature                                                                      | Target | Status      |
 | -- | ---------------------------------------------------------------------------- | ------ | ----------- |
 | 12 | [Database v2](features/12-database-v2.md)                                    | 25 Dec | Done        |
-| 13 | [Courses API and professor role](features/13-courses-api.md)                 | 25 Dec | Not started |
+| 13 | [Courses API and professor role](features/13-courses-api.md)                 | 25 Dec | Done        |
 | 14 | [Groups and acknowledgment API](features/14-groups-and-acknowledgment-api.md) | 25 Dec | Not started |
 | 15 | [Student dashboard](features/15-student-dashboard.md)                        | 25 Dec | Not started |
 | 16 | [Professor dashboard](features/16-professor-dashboard.md)                    | 25 Dec | Not started |
@@ -77,6 +77,11 @@ Update this file after every meaningful implementation change.
 - 25 Dec: feature 12. Courses, enrollments, groups with leaders per course,
   individual and group assignments, and one submissions table. Seeded and checked on
   the `round2` Neon branch; the live Round 1 site still uses the main branch.
+- 25 Dec: feature 13. `admin` is now `professor`. `GET /courses` and `GET /courses/:id`
+  for both roles, assignments belong to a course and have a type, and the type locks
+  once anyone has acknowledged. Checked with real requests on `round2`. Groups,
+  acknowledging, tracking and analytics still use the old tables until features 14
+  and 16.
 - 21 Dec: feature 11. Group progress blocks join and celebrate, analytics count up,
   tracking glides with Flip, new members slide in. Checked with reduced motion and at
   phone width.

@@ -13,7 +13,7 @@ import AssignmentDetails from "./pages/student/AssignmentDetails.jsx";
 import Assignments from "./pages/student/Assignments.jsx";
 import MyGroup from "./pages/student/MyGroup.jsx";
 
-const homePages = { student: "/assignments", admin: "/admin/assignments" };
+const homePages = { student: "/assignments", professor: "/admin/assignments" };
 
 export default function App() {
   const { user, loading } = useAuth();
@@ -36,7 +36,7 @@ export default function App() {
         </Route>
       </Route>
 
-      <Route element={<ProtectedRoute role="admin" />}>
+      <Route element={<ProtectedRoute role="professor" />}>
         <Route element={<Layout />}>
           <Route path="/admin/assignments" element={<ManageAssignments />} />
           <Route path="/admin/assignments/new" element={<EditAssignment />} />
