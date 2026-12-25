@@ -117,8 +117,8 @@ Update this file after every meaningful implementation change.
 
 ## In Progress
 
-- Feature 18: only Devang's items are left (video, PDF, form). Setup from a fresh
-  clone has not been tried.
+- Feature 18: only the Google Form is left. Setup from a fresh clone has not been
+  tried.
 
 ## Needed From Devang
 
@@ -129,7 +129,8 @@ Update this file after every meaningful implementation change.
   `CLIENT_URL`. Frontend: `VITE_API_URL`, the backend address without `/api`
 - [x] Round 1 demo video, submission PDF and Google Form
 - [x] Backend Vercel `DATABASE_URL` set to the `round2` branch, then redeploy
-- [ ] Round 2 demo video, `FullName-Round2.pdf` and Google Form, by 26 Dec 11:30 AM
+- [x] Round 2 demo video (Google Vids, linked in the README) and `DevangSharma-Round2.pdf` on the Desktop
+- [ ] Round 2 Google Form, by 26 Dec 11:30 AM
 
 ## Open Questions
 
